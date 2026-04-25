@@ -1,0 +1,79 @@
+# Benchmark configuration
+# All tunable parameters live here — no magic numbers in code.
+# Copy this file to benchmark.yaml and fill in the values.
+
+# Model settings
+model:
+  # HuggingFace model ID for download
+  hf_id: "Qwen/Qwen3.5-9B"
+  # MLX-format local path (after conversion)
+  mlx_path: "./mlx_models/Qwen3.5-9B-4bit"
+  # Quantization
+  quantize: true
+  q_bits: 4
+  q_group_size: 64
+
+# MLX server settings
+server:
+  host: "127.0.0.1"
+  port: 8080
+  # Timeout in seconds for server startup health check
+  startup_timeout: 120
+  # Max retries for health check
+  startup_retries: 30
+
+# Inference settings
+inference:
+  # Qwen 3.5 is a thinking model — it generates reasoning tokens before content.
+  # 4096 gives enough room for both thinking and the actual response.
+  max_tokens: 6096
+  temperature: 0.3
+  top_p: 0.9
+  # Number of concurrent requests (keep 1 for accurate timing)
+  concurrency: 1
+  # Warmup requests (not measured)
+  warmup_prompts: 3
+
+# Dataset settings
+dataset:
+  # Path to JSONL benchmark dataset
+  path: "./data/processed/benchmark.jsonl"
+  # Expected format: {"messages": [...], "expected_format": "...", "expected_answer": "..."}
+  # Split ratio for train/eval if preprocessing from raw
+  train_ratio: 0.8
+
+# Metrics settings
+metrics:
+  # Speed metrics
+  measure_latency: true
+  measure_throughput: true
+  measure_ttft: true
+  measure_memory: true
+  # Quality metrics
+  compute_bleu: true
+  compute_rouge: true
+
+# LLM Judge settings
+judge:
+  provider: "yandex_cloud"
+  yandex_cloud:
+    folder_id: "<YOUR_FOLDER_ID>"
+    api_key: "<YOUR_API_KEY>"
+    model: "deepseek-v32/latest"
+  temperature: 0.1
+  max_tokens: 2048
+
+# Format checking
+format:
+  # Types to check: "json", "markdown", "list", "code"
+  expected_types: []
+
+# Output settings
+output:
+  before_dir: "./outputs/before"
+  after_dir: "./outputs/after"
+  report_dir: "./reports"
+  report_filename: "comparison_report.md"
+
+# Reproducibility
+seed: 42

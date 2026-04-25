@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+
+# Model weights & checkpoints
+models/
+checkpoints/
+*.safetensors
+*.gguf
+*.bin
+
+# Data
+data/raw/
+
+# Outputs
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Environment
+.env
+.env.local
+
+adapters/
+mlx_models/
+
+# Configs with secrets — use .example templates instead
+configs/benchmark.yaml
+configs/lora_config.yaml
