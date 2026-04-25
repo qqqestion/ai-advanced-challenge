@@ -62,7 +62,10 @@ def main() -> None:
     output_file = output_dir / "benchmark_result.json"
 
     with open(output_file, "w", encoding="utf-8") as f:
-        json.dump(asdict(result), f, indent=2, ensure_ascii=False)
+        data = asdict(result)
+        for sample in data.get("sample_results", []):
+            sample.pop("reasoning", None)
+        json.dump(data, f, indent=2, ensure_ascii=False)
 
     print(f"Results saved to {output_file}")
     print(f"Total time: {result.total_time_seconds:.1f}s, Samples: {len(result.sample_results)}")

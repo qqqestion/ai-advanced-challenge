@@ -33,6 +33,9 @@ inference:
   concurrency: 1
   # Warmup requests (not measured)
   warmup_prompts: 3
+  # Reasoning budget: "full" — model reasons freely, "none" — disables thinking tokens.
+  # Use "none" when reasoning burns all max_tokens without producing content.
+  reasoning_mode: "full"
 
 # Dataset settings
 dataset:

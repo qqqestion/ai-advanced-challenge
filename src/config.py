@@ -32,6 +32,7 @@ class InferenceConfig:
     top_p: float = 0.9
     concurrency: int = 1
     warmup_prompts: int = 3
+    reasoning_mode: str = "full"  # "full" — model reasons freely, "none" — disables thinking tokens
 
 
 @dataclass

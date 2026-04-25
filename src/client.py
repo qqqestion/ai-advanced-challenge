@@ -49,6 +49,8 @@ class InferenceClient:
             "temperature": self._config.temperature,
             "top_p": self._config.top_p,
         }
+        if self._config.reasoning_mode == "none":
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
         return self._request_with_retries(payload)
 
     def health_check(self) -> bool:
@@ -142,6 +144,13 @@ class InferenceClient:
                 "\n".join(raw_lines[:10]),
             )
             raise ValueError("Streaming produced no content — server may not support SSE")
+
+        if not text and reasoning_text:
+            logger.warning(
+                "Model used all tokens on reasoning (reasoning_len=%d). "
+                "Consider increasing max_tokens or setting reasoning_mode='none'.",
+                len(reasoning_text),
+            )
 
         end = time.monotonic()
         latency_ms = (end - start) * 1000.0
