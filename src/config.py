@@ -19,6 +19,39 @@ class ModelConfig:
 
 
 @dataclass
+class YandexCloudConfig:
+    """Yandex Cloud credentials and target model."""
+
+    folder_id: str = ""
+    api_key: str = ""
+    model: str = "deepseek-v32/latest"
+    verify_ssl: bool = False
+    ca_bundle_path: str = ""
+
+    def __post_init__(self) -> None:
+        """Normalize YAML-loaded values into consistent runtime types."""
+        if isinstance(self.verify_ssl, str):
+            self.verify_ssl = self.verify_ssl.strip().lower() not in {"0", "false", "no", "off"}
+
+
+@dataclass
+class MajorModelConfig:
+    """Fallback model configuration for low-confidence local answers."""
+
+    enabled: bool = False
+    provider: str = "yandex_cloud"
+    max_tokens: int = 4096
+    temperature: float = 0.1
+    top_p: float = 0.95
+    yandex_cloud: YandexCloudConfig = field(default_factory=YandexCloudConfig)
+
+    def __post_init__(self) -> None:
+        """Convert nested mappings loaded from YAML into dataclasses."""
+        if isinstance(self.yandex_cloud, dict):
+            self.yandex_cloud = YandexCloudConfig(**self.yandex_cloud)
+
+
+@dataclass
 class DataConfig:
     """Input/output data paths."""
 
@@ -51,6 +84,7 @@ class RedactorConfig:
     data: DataConfig
     redaction: RedactionConfig
     prompt: PromptConfig
+    major_model: MajorModelConfig = field(default_factory=MajorModelConfig)
     seed: int = 42
 
     @classmethod
@@ -95,6 +129,18 @@ class RedactorConfig:
             repeat_penalty=float(model_raw.get("repeat_penalty", 1.1)),
         )
 
+        major_model_raw = raw.get("major_model", {})
+        if not isinstance(major_model_raw, dict):
+            raise ValueError("'major_model' section must be a mapping.")
+        major_model = MajorModelConfig(
+            enabled=bool(major_model_raw.get("enabled", False)),
+            provider=str(major_model_raw.get("provider", "yandex_cloud")),
+            max_tokens=int(major_model_raw.get("max_tokens", 4096)),
+            temperature=float(major_model_raw.get("temperature", 0.1)),
+            top_p=float(major_model_raw.get("top_p", 0.95)),
+            yandex_cloud=major_model_raw.get("yandex_cloud", {}),
+        )
+
         # Parse data config
         data_raw = raw["data"]
         if not isinstance(data_raw, dict):
@@ -134,4 +180,11 @@ class RedactorConfig:
 
         seed = int(raw.get("seed", 42))
 
-        return cls(model=model, data=data, redaction=redaction, prompt=prompt, seed=seed)
+        return cls(
+            model=model,
+            major_model=major_model,
+            data=data,
+            redaction=redaction,
+            prompt=prompt,
+            seed=seed,
+        )

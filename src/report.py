@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from src.pii_redactor import RedactionResult, RedactionRun
+from src.results import RedactionRun
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +36,8 @@ class ReportMetrics:
     confidence_low: int
     non_high_confidence_count: int
     non_high_confidence_rate: float
+    major_model_called_count: int
+    major_model_called_rate: float
 
     avg_latency_ms: float
     p50_latency_ms: float
@@ -105,6 +107,8 @@ class ReportGenerator:
         confidence_low = sum(1 for r in run.results if r.parsed.confidence == "LOW")
         non_high_confidence_count = total - confidence_high
         non_high_confidence_rate = non_high_confidence_count / total
+        major_model_called_count = sum(1 for r in run.results if r.major_model_called)
+        major_model_called_rate = major_model_called_count / total
 
         latencies = [r.generation.latency_ms for r in run.results]
         ttfts = [r.generation.time_to_first_token_ms for r in run.results]
@@ -134,6 +138,8 @@ class ReportGenerator:
             confidence_low=confidence_low,
             non_high_confidence_count=non_high_confidence_count,
             non_high_confidence_rate=non_high_confidence_rate,
+            major_model_called_count=major_model_called_count,
+            major_model_called_rate=major_model_called_rate,
             avg_latency_ms=avg_latency_ms,
             p50_latency_ms=p50_latency_ms,
             p95_latency_ms=p95_latency_ms,
@@ -165,6 +171,8 @@ class ReportGenerator:
         lines.append("")
         lines.append(f"**Дата:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         lines.append(f"**Модель:** {run.model_path}")
+        if run.major_model_path:
+            lines.append(f"**Старшая модель:** {run.major_model_path}")
         lines.append(f"**Общее время:** {metrics.total_time_seconds:.1f} с")
         lines.append("")
 
@@ -205,6 +213,8 @@ class ReportGenerator:
             confidence_low=0,
             non_high_confidence_count=0,
             non_high_confidence_rate=0.0,
+            major_model_called_count=0,
+            major_model_called_rate=0.0,
             avg_latency_ms=0.0,
             p50_latency_ms=0.0,
             p95_latency_ms=0.0,
@@ -223,6 +233,10 @@ class ReportGenerator:
         )
         lines.append(
             f"- **Не-HIGH уверенность:** {metrics.non_high_confidence_rate:.1%}"
+        )
+        lines.append(
+            f"- **Вызов старшей модели:** {metrics.major_model_called_count} "
+            f"({metrics.major_model_called_rate:.1%})"
         )
         lines.append("")
 
@@ -309,8 +323,8 @@ class ReportGenerator:
         """Append the per-document details table."""
         lines.append("## Детали по документам")
         lines.append("")
-        lines.append("| ID | Ожид. | Факт | Совпад. | Уверенность | Задержка (мс) | Факт=Ожид. |")
-        lines.append("|----|-------|------|---------|------------|---------------|------------|")
+        lines.append("| ID | Ожид. | Факт | Совпад. | Уверенность | Старшая модель | Задержка (мс) | Факт=Ожид. |")
+        lines.append("|----|-------|------|---------|-------------|----------------|---------------|------------|")
 
         for result in run.results:
             actual_match_str = (
@@ -324,6 +338,7 @@ class ReportGenerator:
                 f"| {result.validation.actual_count} "
                 f"| {'✓' if result.validation.count_match else '✗'} "
                 f"| {result.parsed.confidence} "
+                f"| {'Да' if result.major_model_called else 'Нет'} "
                 f"| {result.generation.latency_ms:.0f} "
                 f"| {actual_match_str} |"
             )
@@ -335,6 +350,7 @@ class ReportGenerator:
         lines.append("- **Факт** — фактическое количество `[####]` в сгенерированном тексте")
         lines.append("- **Совпад.** — ✓ если заявленное число равно факту, ✗ если нет")
         lines.append("- **Уверенность** — самооценка модели: HIGH/MEDIUM/LOW")
+        lines.append("- **Старшая модель** — была ли вызвана DeepSeek через Yandex Cloud")
         lines.append("- **Задержка (мс)** — время генерации ответа")
         lines.append("- **Факт=Ожид.** — ✓ если фактические замены соответствуют ожидаемым, — если нет данных")
         lines.append("")

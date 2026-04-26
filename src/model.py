@@ -3,25 +3,15 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import dataclass
 
 import mlx.core as mx
 from mlx_lm import load as mlx_load
 from mlx_lm import stream_generate
 from mlx_lm.sample_utils import make_logits_processors, make_sampler
 from src.config import ModelConfig
+from src.generation import GenerationResult
 
 logger = logging.getLogger(__name__)
-
-
-@dataclass
-class GenerationResult:
-    """Result of a single generation call."""
-
-    text: str
-    tokens_generated: int
-    latency_ms: float
-    time_to_first_token_ms: float
 
 
 class PIImodel:

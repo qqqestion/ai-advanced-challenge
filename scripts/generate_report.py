@@ -9,15 +9,51 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.config import RedactorConfig
-from src.pii_redactor import RedactionRun, RedactionResult
+from src.generation import GenerationResult
+from src.parser import ParsedRedaction
 from src.report import ReportGenerator
+from src.results import RedactionRun, RedactionResult
+from src.validator import ValidationResult
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
+
+
+def _deserialize_stage_result(
+    data: dict[str, object],
+) -> tuple[ParsedRedaction, ValidationResult, GenerationResult]:
+    """Rebuild parsed, validation, and generation objects from saved JSON."""
+    model_response = data.get("model_response", data["redacted_text"])
+    parsed = ParsedRedaction(
+        replacement_count=data["claimed_replacements"],
+        redacted_text=data["redacted_text"],
+        confidence=data["confidence"],
+        raw_output=model_response,
+        clean_output=model_response,
+    )
+
+    validation = ValidationResult(
+        count_match=data["count_match"],
+        claimed_count=data["claimed_replacements"],
+        actual_count=data["actual_replacements"],
+        confidence=data["confidence"],
+        expected_replacements=data.get("expected_replacements"),
+        replacement_count_match=data.get("replacement_count_match"),
+        actual_count_match=data.get("actual_count_match"),
+        missed_pii=data.get("missed_pii"),
+        text_match=data.get("text_match"),
+    )
+
+    generation = GenerationResult(
+        text=model_response,
+        tokens_generated=data["tokens_generated"],
+        latency_ms=data["generation_time_ms"],
+        time_to_first_token_ms=data["ttft_ms"],
+    )
+    return parsed, validation, generation
 
 
 def load_run(results_path: Path) -> RedactionRun:
@@ -33,40 +69,20 @@ def load_run(results_path: Path) -> RedactionRun:
         total_time_seconds=metadata.get("total_time_seconds", 0.0),
         config_path=metadata.get("config_path", ""),
         model_path=metadata.get("model_path", ""),
+        major_model_path=metadata.get("major_model_path"),
     )
 
     for r in data["results"]:
-        from src.parser import ParsedRedaction
-        from src.validator import ValidationResult
-        from src.model import GenerationResult
+        parsed, validation, generation = _deserialize_stage_result(r)
+        local_stage = r.get("local_result", r)
+        local_parsed, local_validation, local_generation = _deserialize_stage_result(local_stage)
 
-        model_response = r.get("model_response", r["redacted_text"])
-        parsed = ParsedRedaction(
-            replacement_count=r["claimed_replacements"],
-            redacted_text=r["redacted_text"],
-            confidence=r["confidence"],
-            raw_output=model_response,
-            clean_output=model_response,
-        )
-
-        validation = ValidationResult(
-            count_match=r["count_match"],
-            claimed_count=r["claimed_replacements"],
-            actual_count=r["actual_replacements"],
-            confidence=r["confidence"],
-            expected_replacements=r.get("expected_replacements"),
-            replacement_count_match=r.get("replacement_count_match"),
-            actual_count_match=r.get("actual_count_match"),
-            missed_pii=r.get("missed_pii"),
-            text_match=r.get("text_match"),
-        )
-
-        generation = GenerationResult(
-            text=model_response,
-            tokens_generated=r["tokens_generated"],
-            latency_ms=r["generation_time_ms"],
-            time_to_first_token_ms=r["ttft_ms"],
-        )
+        major_parsed = None
+        major_validation = None
+        major_generation = None
+        major_stage = r.get("major_result")
+        if isinstance(major_stage, dict):
+            major_parsed, major_validation, major_generation = _deserialize_stage_result(major_stage)
 
         result = RedactionResult(
             sample_id=r["sample_id"],
@@ -74,6 +90,14 @@ def load_run(results_path: Path) -> RedactionRun:
             parsed=parsed,
             validation=validation,
             generation=generation,
+            local_parsed=local_parsed,
+            local_validation=local_validation,
+            local_generation=local_generation,
+            major_model_called=bool(r.get("major_model_called", False)),
+            major_model_name=r.get("major_model_name"),
+            major_parsed=major_parsed,
+            major_validation=major_validation,
+            major_generation=major_generation,
         )
         run.results.append(result)
 
