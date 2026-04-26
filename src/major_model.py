@@ -12,7 +12,7 @@ try:
 except ImportError:  # pragma: no cover - handled at runtime when fallback is enabled.
     openai = None
 
-from src.config import MajorModelConfig, YandexCloudConfig
+from src.config import ModelProfileConfig, YandexCloudConfig
 from src.generation import GenerationResult
 
 logger = logging.getLogger(__name__)
@@ -24,7 +24,7 @@ class MajorPIIModel:
     _YANDEX_BASE_URL = "https://ai.api.cloud.yandex.net/v1"
     _FALSE_VALUES = {"0", "false", "no", "off"}
 
-    def __init__(self, config: MajorModelConfig):
+    def __init__(self, config: ModelProfileConfig):
         """Initialize a Yandex Cloud client for the configured DeepSeek model.
 
         Args:
@@ -49,6 +49,7 @@ class MajorPIIModel:
             )
 
         self.model_name = f"gpt://{folder_id}/{config.yandex_cloud.model}"
+        self.model_identifier = self.model_name
         verify = self._resolve_ssl_verify(config.yandex_cloud)
         if verify is False:
             logger.warning("SSL verification is disabled for fallback model requests.")

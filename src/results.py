@@ -9,6 +9,19 @@ from src.validator import ValidationResult
 
 
 @dataclass
+class StageExecutionResult:
+    """Execution details for a single inference stage."""
+
+    stage_name: str
+    model_ref: str
+    model_identifier: str
+    provider: str
+    raw_output: str
+    parsed_json: dict[str, object]
+    generation: GenerationResult
+
+
+@dataclass
 class RedactionResult:
     """Complete result for a single document."""
 
@@ -17,15 +30,7 @@ class RedactionResult:
     parsed: ParsedRedaction
     validation: ValidationResult
     generation: GenerationResult
-    local_parsed: ParsedRedaction
-    local_validation: ValidationResult
-    local_generation: GenerationResult
-    major_model_called: bool = False
-    major_model_name: str | None = None
-    major_model_error: str | None = None
-    major_parsed: ParsedRedaction | None = None
-    major_validation: ValidationResult | None = None
-    major_generation: GenerationResult | None = None
+    stages: list[StageExecutionResult] = field(default_factory=list)
 
 
 @dataclass
@@ -35,5 +40,5 @@ class RedactionRun:
     results: list[RedactionResult] = field(default_factory=list)
     total_time_seconds: float = 0.0
     config_path: str = ""
-    model_path: str = ""
-    major_model_path: str | None = None
+    input_path: str = ""
+    pipeline_models: dict[str, str] = field(default_factory=dict)

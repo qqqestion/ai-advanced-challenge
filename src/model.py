@@ -8,7 +8,7 @@ import mlx.core as mx
 from mlx_lm import load as mlx_load
 from mlx_lm import stream_generate
 from mlx_lm.sample_utils import make_logits_processors, make_sampler
-from src.config import ModelConfig
+from src.config import ModelProfileConfig
 from src.generation import GenerationResult
 
 logger = logging.getLogger(__name__)
@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 class PIImodel:
     """Loads an MLX model and generates PII redaction responses."""
 
-    def __init__(self, config: ModelConfig, seed: int = 42):
+    def __init__(self, config: ModelProfileConfig, seed: int = 42):
         """Load model and tokenizer from config.path.
 
         Args:
@@ -29,6 +29,7 @@ class PIImodel:
             RuntimeError: If MLX/Metal backend is unavailable.
         """
         self.config = config
+        self.model_identifier = config.path
         mx.random.seed(seed)
 
         logger.info("Loading model from %s", config.path)

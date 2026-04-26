@@ -6,13 +6,17 @@ import logging
 import time
 from pathlib import Path
 
-from src.config import RedactorConfig
+from src.config import PipelineStageConfig, RedactorConfig
 from src.dataset import DatasetLoader, PIISample
 from src.generation import GenerationResult
-from src.major_model import MajorPIIModel
-from src.model import PIImodel
-from src.parser import ParsedRedaction, RedactionParser
-from src.results import RedactionResult, RedactionRun
+from src.inference import InferenceRegistry
+from src.parser import (
+    AnalysisStageResult,
+    ClassificationStageResult,
+    ParsedRedaction,
+    RedactionParser,
+)
+from src.results import RedactionResult, RedactionRun, StageExecutionResult
 from src.validator import RedactionValidator, ValidationResult
 
 logger = logging.getLogger(__name__)
@@ -23,12 +27,8 @@ class PIIRedactor:
 
     def __init__(self, config: RedactorConfig):
         self.config = config
-        logger.info("Initializing PII redactor with model: %s", config.model.path)
-        self.model = PIImodel(config.model, seed=config.seed)
-        self.major_model: MajorPIIModel | None = None
-        if config.major_model.enabled:
-            self.major_model = MajorPIIModel(config.major_model)
-            logger.info("Enabled fallback model: %s", self.major_model.model_name)
+        logger.info("Initializing PII redactor with %d configured model profiles", len(config.models))
+        self.registry = InferenceRegistry(config.models, seed=config.seed)
         self.parser = RedactionParser()
         self.validator = RedactionValidator(replacement=config.redaction.replacement)
         self.loader = DatasetLoader()
@@ -42,71 +42,43 @@ class PIIRedactor:
         Returns:
             RedactionResult containing parsed output, validation, and generation metrics.
         """
-        user_message = self.config.prompt.user_template.format(text=sample.text)
-
         logger.info("Processing document %s", sample.id)
-        local_generation = self.model.generate(
-            system_prompt=self.config.prompt.system_prompt,
-            user_message=user_message,
+        stage_context = self._build_prompt_context(sample)
+        analysis_stage_config, classify_stage_config, render_stage_config = self.config.pipeline.stages
+
+        _analysis_parsed, analysis_stage = self._run_analysis_stage(
+            sample=sample,
+            stage=analysis_stage_config,
+            context=stage_context,
+        )
+        stage_context["stage1_json"] = self._to_pretty_json(analysis_stage.parsed_json)
+
+        _classification_parsed, classification_stage = self._run_classification_stage(
+            sample=sample,
+            stage=classify_stage_config,
+            context=stage_context,
+        )
+        stage_context["stage2_json"] = self._to_pretty_json(classification_stage.parsed_json)
+
+        final_parsed, final_stage = self._run_render_stage(
+            sample=sample,
+            stage=render_stage_config,
+            context=stage_context,
         )
 
-        local_parsed = self.parser.parse(local_generation.text)
-        local_validation = self._validate_sample(sample, local_parsed)
+        stages = [analysis_stage, classification_stage, final_stage]
+        validation = self._validate_sample(sample, final_parsed)
+        generation = self._merge_generation_results(stages)
 
-        major_model_called = False
-        major_model_name: str | None = None
-        major_model_error: str | None = None
-        major_generation: GenerationResult | None = None
-        major_parsed: ParsedRedaction | None = None
-        major_validation: ValidationResult | None = None
-
-        parsed = local_parsed
-        validation = local_validation
-        generation = local_generation
-
-        if self.major_model is not None and local_parsed.confidence != "HIGH":
-            major_model_called = True
-            major_model_name = self.major_model.model_name
-            logger.info(
-                "Local confidence for %s is %s; calling fallback model %s",
-                sample.id,
-                local_parsed.confidence,
-                major_model_name,
-            )
-            try:
-                major_generation = self.major_model.generate(
-                    system_prompt=self.config.prompt.system_prompt,
-                    user_message=user_message,
-                )
-                major_parsed = self.parser.parse(major_generation.text)
-                major_validation = self._validate_sample(sample, major_parsed)
-                parsed = major_parsed
-                validation = major_validation
-                generation = self._merge_generation_results(local_generation, major_generation)
-            except Exception as exc:
-                major_model_error = str(exc)
-                logger.exception(
-                    "Fallback model failed for %s; using local result instead.",
-                    sample.id,
-                )
-
-        self._log_sample_result(sample.id, parsed, validation, major_model_called)
+        self._log_sample_result(sample.id, final_parsed, validation, stages)
 
         return RedactionResult(
             sample_id=sample.id,
             original_text=sample.text,
-            parsed=parsed,
+            parsed=final_parsed,
             validation=validation,
             generation=generation,
-            local_parsed=local_parsed,
-            local_validation=local_validation,
-            local_generation=local_generation,
-            major_model_called=major_model_called,
-            major_model_name=major_model_name,
-            major_model_error=major_model_error,
-            major_parsed=major_parsed,
-            major_validation=major_validation,
-            major_generation=major_generation,
+            stages=stages,
         )
 
     def run(self, input_path: Path | None = None, limit: int | None = None) -> RedactionRun:
@@ -128,12 +100,12 @@ class PIIRedactor:
         else:
             logger.info("Loaded %d documents", len(samples))
 
-        self.model.warmup()
+        self._warmup_models()
 
         run = RedactionRun(
-            config_path=str(path),
-            model_path=self.config.model.path,
-            major_model_path=self.major_model.model_name if self.major_model is not None else None,
+            config_path=self.config.config_path,
+            input_path=str(path),
+            pipeline_models=self._resolve_pipeline_models(),
         )
 
         start_time = time.perf_counter()
@@ -167,9 +139,9 @@ class PIIRedactor:
 
         data = {
             "metadata": {
-                "model_path": run.model_path,
-                "major_model_path": run.major_model_path,
                 "config_path": run.config_path,
+                "input_path": run.input_path,
+                "pipeline_models": run.pipeline_models,
                 "total_documents": len(run.results),
                 "total_time_seconds": run.total_time_seconds,
             },
@@ -177,6 +149,7 @@ class PIIRedactor:
         }
 
         for result in run.results:
+            final_stage = result.stages[-1]
             data["results"].append({
                 "sample_id": result.sample_id,
                 "original_text": result.original_text,
@@ -194,23 +167,8 @@ class PIIRedactor:
                 "generation_time_ms": result.generation.latency_ms,
                 "tokens_generated": result.generation.tokens_generated,
                 "ttft_ms": result.generation.time_to_first_token_ms,
-                "major_model_called": result.major_model_called,
-                "major_model_name": result.major_model_name,
-                "major_model_error": result.major_model_error,
-                "local_result": self._serialize_stage_result(
-                    parsed=result.local_parsed,
-                    validation=result.local_validation,
-                    generation=result.local_generation,
-                ),
-                "major_result": self._serialize_stage_result(
-                    parsed=result.major_parsed,
-                    validation=result.major_validation,
-                    generation=result.major_generation,
-                ) if (
-                    result.major_parsed is not None
-                    and result.major_validation is not None
-                    and result.major_generation is not None
-                ) else None,
+                "final_result": self._serialize_stage_execution(final_stage),
+                "stages": [self._serialize_stage_execution(stage) for stage in result.stages],
             })
 
         with open(output_path, "w", encoding="utf-8") as f:
@@ -224,7 +182,7 @@ class PIIRedactor:
         sample_id: str,
         parsed: ParsedRedaction,
         validation: ValidationResult,
-        major_model_called: bool,
+        stages: list[StageExecutionResult],
     ) -> None:
         """Log a summary line for a single processed document."""
         gt_status = ""
@@ -232,15 +190,16 @@ class PIIRedactor:
             gt_status = f", GT match={validation.replacement_count_match}"
         if validation.missed_pii is not None:
             gt_status += f", missed_pii={validation.missed_pii}"
+        stage_trace = ", ".join(f"{stage.stage_name}:{stage.model_ref}" for stage in stages)
 
         logger.info(
-            "  %s: claimed=%d actual=%d match=%s conf=%s fallback=%s%s",
+            "  %s: claimed=%d actual=%d match=%s conf=%s stages=[%s]%s",
             sample_id,
             parsed.replacement_count,
             validation.actual_count,
             validation.count_match,
             parsed.confidence,
-            major_model_called,
+            stage_trace,
             gt_status,
         )
 
@@ -257,39 +216,174 @@ class PIIRedactor:
             original_text=sample.text,
         )
 
-    def _serialize_stage_result(
+    def _serialize_stage_execution(
         self,
-        parsed: ParsedRedaction,
-        validation: ValidationResult,
-        generation: GenerationResult,
+        stage: StageExecutionResult,
     ) -> dict[str, object]:
-        """Serialize a single model stage for JSON output."""
+        """Serialize a single stage execution for JSON output."""
         return {
-            "redacted_text": parsed.redacted_text,
-            "model_response": parsed.clean_output,
-            "claimed_replacements": parsed.replacement_count,
-            "actual_replacements": validation.actual_count,
-            "count_match": validation.count_match,
-            "confidence": parsed.confidence,
-            "expected_replacements": validation.expected_replacements,
-            "replacement_count_match": validation.replacement_count_match,
-            "actual_count_match": validation.actual_count_match,
-            "missed_pii": validation.missed_pii,
-            "text_match": validation.text_match,
-            "generation_time_ms": generation.latency_ms,
-            "tokens_generated": generation.tokens_generated,
-            "ttft_ms": generation.time_to_first_token_ms,
+            "stage_name": stage.stage_name,
+            "model_ref": stage.model_ref,
+            "model_identifier": stage.model_identifier,
+            "provider": stage.provider,
+            "raw_output": stage.raw_output,
+            "parsed_json": stage.parsed_json,
+            "generation_time_ms": stage.generation.latency_ms,
+            "tokens_generated": stage.generation.tokens_generated,
+            "ttft_ms": stage.generation.time_to_first_token_ms,
         }
 
     def _merge_generation_results(
         self,
-        local_generation: GenerationResult,
-        major_generation: GenerationResult,
+        stages: list[StageExecutionResult],
     ) -> GenerationResult:
         """Merge stage timings into a single end-to-end generation result."""
+        total_tokens = sum(stage.generation.tokens_generated for stage in stages)
+        total_latency = sum(stage.generation.latency_ms for stage in stages)
+        ttft = stages[-1].generation.time_to_first_token_ms
+        if len(stages) > 1:
+            ttft += sum(stage.generation.latency_ms for stage in stages[:-1])
+
         return GenerationResult(
-            text=major_generation.text,
-            tokens_generated=local_generation.tokens_generated + major_generation.tokens_generated,
-            latency_ms=local_generation.latency_ms + major_generation.latency_ms,
-            time_to_first_token_ms=local_generation.latency_ms + major_generation.time_to_first_token_ms,
+            text=stages[-1].raw_output,
+            tokens_generated=total_tokens,
+            latency_ms=total_latency,
+            time_to_first_token_ms=ttft,
         )
+
+    def _build_prompt_context(self, sample: PIISample) -> dict[str, str]:
+        """Build formatting variables shared by all stage prompts."""
+        return {
+            "text": sample.text,
+            "replacement": self.config.redaction.replacement,
+            "pii_types_json": json.dumps(self.config.redaction.pii_types, ensure_ascii=False),
+            "stage1_json": "{}",
+            "stage2_json": "{}",
+        }
+
+    def _run_analysis_stage(
+        self,
+        sample: PIISample,
+        stage: PipelineStageConfig,
+        context: dict[str, str],
+    ) -> tuple[AnalysisStageResult, StageExecutionResult]:
+        """Execute the analysis stage and parse its strict JSON output."""
+        generation = self._generate_for_stage(sample, stage, context)
+        try:
+            parsed = self.parser.parse_analysis(generation.text)
+        except ValueError as exc:
+            raise ValueError(self._format_stage_parse_error(stage.name, exc, generation.text)) from exc
+        stage_result = self._build_stage_result(
+            stage=stage,
+            raw_output=generation.text,
+            generation=generation,
+            parsed_json=self.parser.serialize_analysis(parsed),
+        )
+        return parsed, stage_result
+
+    def _run_classification_stage(
+        self,
+        sample: PIISample,
+        stage: PipelineStageConfig,
+        context: dict[str, str],
+    ) -> tuple[ClassificationStageResult, StageExecutionResult]:
+        """Execute the classification stage and parse its strict JSON output."""
+        generation = self._generate_for_stage(sample, stage, context)
+        try:
+            parsed = self.parser.parse_classification(generation.text)
+        except ValueError as exc:
+            raise ValueError(self._format_stage_parse_error(stage.name, exc, generation.text)) from exc
+        stage_result = self._build_stage_result(
+            stage=stage,
+            raw_output=generation.text,
+            generation=generation,
+            parsed_json=self.parser.serialize_classification(parsed),
+        )
+        return parsed, stage_result
+
+    def _run_render_stage(
+        self,
+        sample: PIISample,
+        stage: PipelineStageConfig,
+        context: dict[str, str],
+    ) -> tuple[ParsedRedaction, StageExecutionResult]:
+        """Execute the final render stage and parse its strict JSON output."""
+        generation = self._generate_for_stage(sample, stage, context)
+        try:
+            parsed = self.parser.parse_final(generation.text)
+        except ValueError as exc:
+            raise ValueError(self._format_stage_parse_error(stage.name, exc, generation.text)) from exc
+        stage_result = self._build_stage_result(
+            stage=stage,
+            raw_output=generation.text,
+            generation=generation,
+            parsed_json=self.parser.serialize_final(parsed),
+        )
+        return parsed, stage_result
+
+    def _generate_for_stage(
+        self,
+        sample: PIISample,
+        stage: PipelineStageConfig,
+        context: dict[str, str],
+    ) -> GenerationResult:
+        """Render prompts and invoke the configured model for a stage."""
+        client = self.registry.get_client(stage.model_ref)
+        system_prompt = stage.prompt.system_prompt.format(**context)
+        user_message = stage.prompt.user_template.format(**context)
+
+        logger.info(
+            "Document %s stage %s using model_ref=%s (%s)",
+            sample.id,
+            stage.name,
+            stage.model_ref,
+            client.model_identifier,
+        )
+        return client.generate(system_prompt=system_prompt, user_message=user_message)
+
+    def _build_stage_result(
+        self,
+        stage: PipelineStageConfig,
+        raw_output: str,
+        generation: GenerationResult,
+        parsed_json: dict[str, object],
+    ) -> StageExecutionResult:
+        """Construct a serializable stage execution result."""
+        client = self.registry.get_client(stage.model_ref)
+        provider = self.config.models[stage.model_ref].provider
+        return StageExecutionResult(
+            stage_name=stage.name,
+            model_ref=stage.model_ref,
+            model_identifier=client.model_identifier,
+            provider=provider,
+            raw_output=raw_output,
+            parsed_json=parsed_json,
+            generation=generation,
+        )
+
+    def _resolve_pipeline_models(self) -> dict[str, str]:
+        """Resolve every stage to its effective model identifier."""
+        return {
+            stage.name: self.registry.resolve_identifier(stage.model_ref)
+            for stage in self.config.pipeline.stages
+        }
+
+    def _warmup_models(self) -> None:
+        """Warm up each distinct model profile used by the pipeline once."""
+        warmed_refs: set[str] = set()
+        for stage in self.config.pipeline.stages:
+            if stage.model_ref in warmed_refs:
+                continue
+            self.registry.warmup(stage.model_ref)
+            warmed_refs.add(stage.model_ref)
+
+    def _to_pretty_json(self, data: dict[str, object]) -> str:
+        """Convert parsed stage payloads into readable JSON for next-stage prompts."""
+        return json.dumps(data, ensure_ascii=False, indent=2)
+
+    def _format_stage_parse_error(self, stage_name: str, error: ValueError, raw_output: str) -> str:
+        """Build an actionable parse error with a snippet of raw model output."""
+        snippet = raw_output.strip().replace("\n", "\\n")
+        if len(snippet) > 400:
+            snippet = f"{snippet[:400]}..."
+        return f"Failed to parse {stage_name} output: {error}. Raw output snippet: {snippet}"
