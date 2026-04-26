@@ -1,97 +1,93 @@
-"""JSONL dataset loader for benchmark samples."""
-
+"""JSONL dataset loader for PII redaction samples."""
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
 @dataclass
-class BenchmarkSample:
-    messages: list[dict[str, str]]
-    expected_format: str | None = None
-    expected_answer: str | None = None
+class PIISample:
+    """A single document with optional ground-truth annotations."""
+
+    id: str
+    text: str
+    expected_replacements: int | None = None
+    expected_redacted_text: str | None = None
+    pii_types: list[str] = field(default_factory=list)
 
 
 class DatasetLoader:
-    """Loads and validates JSONL benchmark datasets."""
+    """Loads and validates JSONL PII redaction datasets."""
 
-    def load(self, path: Path) -> list[BenchmarkSample]:
-        """Load benchmark samples from a JSONL file.
+    def load(self, path: Path) -> list[PIISample]:
+        """Load a JSONL file and return a list of validated PIISample objects.
 
         Args:
-            path: Path to the JSONL file containing benchmark data.
+            path: Path to the JSONL file.
 
         Returns:
-            List of validated BenchmarkSample instances.
+            List of PIISample parsed from the file.
 
         Raises:
-            FileNotFoundError: If the dataset file does not exist.
-            ValueError: If any line is malformed or missing required fields.
+            FileNotFoundError: If the file does not exist.
+            ValueError: If a line contains malformed JSON or missing required fields.
         """
         if not path.exists():
             raise FileNotFoundError(f"Dataset file not found: {path}")
 
-        samples: list[BenchmarkSample] = []
-        raw_lines = path.read_text(encoding="utf-8").splitlines()
+        samples: list[PIISample] = []
+        with open(path, "r", encoding="utf-8") as f:
+            for line_number, raw_line in enumerate(f, start=1):
+                line = raw_line.strip()
+                if not line:
+                    continue
 
-        for line_num, line in enumerate(raw_lines, start=1):
-            stripped = line.strip()
-            if not stripped:
-                continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"Line {line_number}: invalid JSON — {exc}") from exc
 
-            try:
-                record = json.loads(stripped)
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"Line {line_num}: invalid JSON — {exc}") from exc
+                if not isinstance(record, dict):
+                    raise ValueError(f"Line {line_number}: expected a JSON object, got {type(record).__name__}")
 
-            if not isinstance(record, dict):
-                raise ValueError(f"Line {line_num}: expected a JSON object, got {type(record).__name__}")
+                if "id" not in record:
+                    raise ValueError(f"Line {line_number}: missing required field 'id'")
+                if "text" not in record:
+                    raise ValueError(f"Line {line_number}: missing required field 'text'")
 
-            messages = record.get("messages")
-            if not isinstance(messages, list):
-                raise ValueError(f"Line {line_num}: 'messages' must be a list")
-            if len(messages) == 0:
-                raise ValueError(f"Line {line_num}: 'messages' must not be empty")
+                if not isinstance(record["id"], str):
+                    raise ValueError(f"Line {line_number}: 'id' must be a string")
+                if not isinstance(record["text"], str):
+                    raise ValueError(f"Line {line_number}: 'text' must be a string")
 
-            for msg_idx, msg in enumerate(messages):
-                if not isinstance(msg, dict):
-                    raise ValueError(f"Line {line_num}: messages[{msg_idx}] must be a dict")
-                if "role" not in msg or "content" not in msg:
-                    raise ValueError(f"Line {line_num}: messages[{msg_idx}] missing 'role' or 'content'")
+                expected_replacements: int | None = None
+                if "expected_replacements" in record:
+                    val = record["expected_replacements"]
+                    if not isinstance(val, int):
+                        raise ValueError(f"Line {line_number}: 'expected_replacements' must be an integer")
+                    expected_replacements = val
 
-            expected_format = record.get("expected_format")
-            expected_answer = record.get("expected_answer")
+                expected_redacted_text: str | None = None
+                if "expected_redacted_text" in record:
+                    val = record["expected_redacted_text"]
+                    if not isinstance(val, str):
+                        raise ValueError(f"Line {line_number}: 'expected_redacted_text' must be a string")
+                    expected_redacted_text = val
 
-            if expected_format is not None and not isinstance(expected_format, str):
-                raise ValueError(f"Line {line_num}: 'expected_format' must be a string if present")
-            if expected_answer is not None and not isinstance(expected_answer, str):
-                raise ValueError(f"Line {line_num}: 'expected_answer' must be a string if present")
+                pii_types: list[str] = []
+                if "pii_types" in record:
+                    val = record["pii_types"]
+                    if not isinstance(val, list):
+                        raise ValueError(f"Line {line_number}: 'pii_types' must be a list")
+                    pii_types = [str(item) for item in val]
 
-            if messages[-1]["role"] == "assistant" and expected_answer is None:
-                expected_answer = messages[-1]["content"]
-                expected_format = expected_format or self._detect_format(expected_answer)
-                messages = messages[:-1]
-
-            samples.append(
-                BenchmarkSample(
-                    messages=messages,
-                    expected_format=expected_format,
-                    expected_answer=expected_answer,
-                )
-            )
-
-        if len(samples) == 0:
-            raise ValueError(f"Dataset file is empty or contains only blank lines: {path}")
+                samples.append(PIISample(
+                    id=record["id"],
+                    text=record["text"],
+                    expected_replacements=expected_replacements,
+                    expected_redacted_text=expected_redacted_text,
+                    pii_types=pii_types,
+                ))
 
         return samples
-
-    @staticmethod
-    def _detect_format(text: str) -> str | None:
-        try:
-            json.loads(text)
-            return "json"
-        except (json.JSONDecodeError, ValueError):
-            pass
-        return None

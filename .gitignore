@@ -10,18 +10,11 @@ build/
 # Virtual environment
 .venv/
 
-# Model weights & checkpoints
-models/
-checkpoints/
+# Model weights
+mlx_models/
 *.safetensors
 *.gguf
 *.bin
-
-# Data
-data/raw/
-
-# Outputs
-runs/
 
 # OS
 .DS_Store
@@ -36,9 +29,5 @@ Thumbs.db
 .env
 .env.local
 
+# Adapters (legacy)
 adapters/
-mlx_models/
-
-# Configs with secrets — use .example templates instead
-configs/benchmark.yaml
-configs/lora_config.yaml

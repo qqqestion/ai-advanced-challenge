@@ -1,8 +1,7 @@
-"""Benchmark configuration loaded from YAML."""
-
+"""PII redaction configuration loaded from YAML."""
 from __future__ import annotations
 
-from dataclasses import dataclass, fields as dc_fields, field
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
@@ -10,146 +9,129 @@ import yaml
 
 @dataclass
 class ModelConfig:
-    hf_id: str
-    mlx_path: str
-    quantize: bool = True
-    q_bits: int = 4
-    q_group_size: int = 64
+    """MLX model configuration."""
 
-
-@dataclass
-class ServerConfig:
-    host: str = "127.0.0.1"
-    port: int = 8080
-    startup_timeout: int = 120
-    startup_retries: int = 30
-
-
-@dataclass
-class InferenceConfig:
-    max_tokens: int = 512
-    temperature: float = 0.3
-    top_p: float = 0.9
-    concurrency: int = 1
-    warmup_prompts: int = 3
-    reasoning_mode: str = "full"  # "full" — model reasons freely, "none" — disables thinking tokens
-
-
-@dataclass
-class DatasetConfig:
     path: str
-    train_ratio: float = 0.8
-
-
-@dataclass
-class MetricsConfig:
-    measure_latency: bool = True
-    measure_throughput: bool = True
-    measure_ttft: bool = True
-    measure_memory: bool = True
-    compute_bleu: bool = True
-    compute_rouge: bool = True
-
-
-@dataclass
-class YandexCloudConfig:
-    folder_id: str = ""
-    api_key: str = ""
-    model: str = "deepseek-v32/latest"
-
-
-@dataclass
-class JudgeConfig:
-    provider: str = "yandex_cloud"
-    yandex_cloud: YandexCloudConfig = field(default_factory=YandexCloudConfig)
+    max_tokens: int = 2048
     temperature: float = 0.1
-    max_tokens: int = 1024
-
-    def __post_init__(self) -> None:
-        if isinstance(self.yandex_cloud, dict):
-            self.yandex_cloud = YandexCloudConfig(**self.yandex_cloud)
+    top_p: float = 0.95
+    repeat_penalty: float = 1.1
 
 
 @dataclass
-class FormatConfig:
-    expected_types: list[str] = field(default_factory=list)
+class DataConfig:
+    """Input/output data paths."""
+
+    input_path: str
+    output_dir: str = "./data/output"
+    reports_dir: str = "./reports"
 
 
 @dataclass
-class OutputConfig:
-    before_dir: str = "./outputs/before"
-    after_dir: str = "./outputs/after"
-    report_dir: str = "./reports"
-    report_filename: str = "comparison_report.md"
+class RedactionConfig:
+    """PII redaction parameters."""
 
-
-_REQUIRED_MODEL_FIELDS = ("hf_id", "mlx_path")
-_REQUIRED_DATASET_FIELDS = ("path",)
-
-
-def _extract_section(
-    data: dict, key: str, required_fields: tuple[str, ...] = (), dc_cls: type | None = None
-) -> dict:
-    section = data.get(key, {})
-    if not isinstance(section, dict):
-        raise ValueError(f"Config section '{key}' must be a mapping, got {type(section).__name__}")
-    for field_name in required_fields:
-        if field_name not in section:
-            raise ValueError(f"Missing required field '{field_name}' in config section '{key}'")
-    if dc_cls is not None:
-        known = {f.name for f in dc_fields(dc_cls)}
-        return {k: v for k, v in section.items() if k in known}
-    return section
+    replacement: str = "[####]"
+    pii_types: list[str] = field(default_factory=lambda: ["passport", "phone", "name", "card_number"])
 
 
 @dataclass
-class BenchmarkConfig:
-    """Top-level benchmark configuration assembled from YAML."""
+class PromptConfig:
+    """Prompt template configuration."""
+
+    system_prompt: str
+    user_template: str
+
+
+@dataclass
+class RedactorConfig:
+    """Top-level configuration for the PII redaction pipeline."""
 
     model: ModelConfig
-    server: ServerConfig
-    inference: InferenceConfig
-    dataset: DatasetConfig
-    metrics: MetricsConfig
-    judge: JudgeConfig
-    format: FormatConfig
-    output: OutputConfig
+    data: DataConfig
+    redaction: RedactionConfig
+    prompt: PromptConfig
     seed: int = 42
 
     @classmethod
-    def from_yaml(cls, path: Path) -> BenchmarkConfig:
+    def from_yaml(cls, path: Path) -> RedactorConfig:
         """Load configuration from a YAML file.
 
         Args:
             path: Path to the YAML configuration file.
 
         Returns:
-            Fully-populated BenchmarkConfig instance.
+            Fully constructed RedactorConfig.
 
         Raises:
-            FileNotFoundError: If the config file does not exist.
-            ValueError: If required fields are missing or have wrong types.
+            FileNotFoundError: If the YAML file does not exist.
+            ValueError: If the YAML structure is invalid or missing required fields.
         """
         if not path.exists():
-            raise FileNotFoundError(f"Config file not found: {path}")
+            raise FileNotFoundError(f"Configuration file not found: {path}")
 
-        with open(path) as f:
-            data = yaml.safe_load(f)
+        with open(path, "r", encoding="utf-8") as f:
+            raw: dict = yaml.safe_load(f)
 
-        if not isinstance(data, dict):
-            raise ValueError(f"Config file must contain a YAML mapping, got {type(data).__name__}")
+        if not isinstance(raw, dict):
+            raise ValueError("Configuration file must contain a YAML mapping at the top level.")
 
-        model_data = _extract_section(data, "model", _REQUIRED_MODEL_FIELDS, ModelConfig)
-        dataset_data = _extract_section(data, "dataset", _REQUIRED_DATASET_FIELDS, DatasetConfig)
+        # Validate required top-level sections
+        for section in ("model", "data", "redaction", "prompt"):
+            if section not in raw:
+                raise ValueError(f"Missing required configuration section: '{section}'")
 
-        return cls(
-            model=ModelConfig(**_extract_section(data, "model", _REQUIRED_MODEL_FIELDS, ModelConfig)),
-            server=ServerConfig(**_extract_section(data, "server", dc_cls=ServerConfig)),
-            inference=InferenceConfig(**_extract_section(data, "inference", dc_cls=InferenceConfig)),
-            dataset=DatasetConfig(**_extract_section(data, "dataset", _REQUIRED_DATASET_FIELDS, DatasetConfig)),
-            metrics=MetricsConfig(**_extract_section(data, "metrics", dc_cls=MetricsConfig)),
-            judge=JudgeConfig(**_extract_section(data, "judge", dc_cls=JudgeConfig)),
-            format=FormatConfig(**_extract_section(data, "format", dc_cls=FormatConfig)),
-            output=OutputConfig(**_extract_section(data, "output", dc_cls=OutputConfig)),
-            seed=data.get("seed", 42),
+        # Parse model config
+        model_raw = raw["model"]
+        if not isinstance(model_raw, dict):
+            raise ValueError("'model' section must be a mapping.")
+        if "path" not in model_raw:
+            raise ValueError("'model.path' is required.")
+        model = ModelConfig(
+            path=str(model_raw["path"]),
+            max_tokens=int(model_raw.get("max_tokens", 2048)),
+            temperature=float(model_raw.get("temperature", 0.1)),
+            top_p=float(model_raw.get("top_p", 0.95)),
+            repeat_penalty=float(model_raw.get("repeat_penalty", 1.1)),
         )
+
+        # Parse data config
+        data_raw = raw["data"]
+        if not isinstance(data_raw, dict):
+            raise ValueError("'data' section must be a mapping.")
+        if "input_path" not in data_raw:
+            raise ValueError("'data.input_path' is required.")
+        data = DataConfig(
+            input_path=str(data_raw["input_path"]),
+            output_dir=str(data_raw.get("output_dir", "./data/output")),
+            reports_dir=str(data_raw.get("reports_dir", "./reports")),
+        )
+
+        # Parse redaction config
+        redaction_raw = raw["redaction"]
+        if not isinstance(redaction_raw, dict):
+            raise ValueError("'redaction' section must be a mapping.")
+        pii_types_raw = redaction_raw.get("pii_types", ["passport", "phone", "name", "card_number"])
+        if not isinstance(pii_types_raw, list):
+            raise ValueError("'redaction.pii_types' must be a list.")
+        redaction = RedactionConfig(
+            replacement=str(redaction_raw.get("replacement", "[####]")),
+            pii_types=[str(t) for t in pii_types_raw],
+        )
+
+        # Parse prompt config
+        prompt_raw = raw["prompt"]
+        if not isinstance(prompt_raw, dict):
+            raise ValueError("'prompt' section must be a mapping.")
+        if "system_prompt" not in prompt_raw:
+            raise ValueError("'prompt.system_prompt' is required.")
+        if "user_template" not in prompt_raw:
+            raise ValueError("'prompt.user_template' is required.")
+        prompt = PromptConfig(
+            system_prompt=str(prompt_raw["system_prompt"]),
+            user_template=str(prompt_raw["user_template"]),
+        )
+
+        seed = int(raw.get("seed", 42))
+
+        return cls(model=model, data=data, redaction=redaction, prompt=prompt, seed=seed)

@@ -1,306 +1,351 @@
-"""Markdown report generator with matplotlib visualizations."""
-
+"""Report generation from PII redaction results."""
 from __future__ import annotations
 
 import logging
+import statistics
+from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
-from src.benchmark import BenchmarkResult
-from src.metrics import QualityMetrics, SpeedMetrics
-from src.format_checker import FormatResult
-from src.judge import JudgeReport
+from src.pii_redactor import RedactionResult, RedactionRun
 
 logger = logging.getLogger(__name__)
 
 
-class ReportGenerator:
-    """Generates Markdown reports with embedded matplotlib plots."""
+@dataclass
+class ReportMetrics:
+    """Aggregate metrics for the report."""
 
-    def generate(
+    total_documents: int
+
+    self_check_pass_rate: float
+    self_check_fail_count: int
+
+    ground_truth_available: bool
+    replacement_count_mismatch: int
+    replacement_count_mismatch_rate: float
+    actual_count_match_count: int
+    actual_count_match_rate: float
+    missed_pii_count: int
+    missed_pii_rate: float
+    text_match_count: int
+    text_match_rate: float
+
+    confidence_high: int
+    confidence_medium: int
+    confidence_low: int
+    non_high_confidence_count: int
+    non_high_confidence_rate: float
+
+    avg_latency_ms: float
+    p50_latency_ms: float
+    p95_latency_ms: float
+    avg_ttft_ms: float
+    avg_tokens_generated: float
+    total_time_seconds: float
+
+
+class ReportGenerator:
+    """Generates markdown reports from redaction results."""
+
+    def compute_metrics(self, run: RedactionRun) -> ReportMetrics:
+        """Compute aggregate metrics from a RedactionRun.
+
+        Args:
+            run: The complete redaction run results.
+
+        Returns:
+            ReportMetrics with all computed aggregate values.
+        """
+        total = len(run.results)
+        if total == 0:
+            return self._empty_metrics()
+
+        self_check_pass = sum(1 for r in run.results if r.validation.count_match)
+        self_check_fail_count = total - self_check_pass
+        self_check_pass_rate = self_check_pass / total
+
+        has_ground_truth = any(
+            r.validation.expected_replacements is not None for r in run.results
+        )
+
+        gt_results = [
+            r for r in run.results if r.validation.expected_replacements is not None
+        ]
+        if gt_results:
+            replacement_count_mismatch = sum(
+                1 for r in gt_results if r.validation.replacement_count_match is False
+            )
+            actual_count_match_count = sum(
+                1 for r in gt_results if r.validation.actual_count_match is True
+            )
+            missed_pii_count = sum(
+                1 for r in gt_results if r.validation.missed_pii is True
+            )
+            text_match_count = sum(
+                1 for r in gt_results if r.validation.text_match is True
+            )
+            gt_total = len(gt_results)
+            replacement_count_mismatch_rate = replacement_count_mismatch / gt_total
+            actual_count_match_rate = actual_count_match_count / gt_total
+            missed_pii_rate = missed_pii_count / gt_total
+            text_match_rate = text_match_count / gt_total
+        else:
+            replacement_count_mismatch = 0
+            actual_count_match_count = 0
+            missed_pii_count = 0
+            text_match_count = 0
+            replacement_count_mismatch_rate = 0.0
+            actual_count_match_rate = 0.0
+            missed_pii_rate = 0.0
+            text_match_rate = 0.0
+
+        confidence_high = sum(1 for r in run.results if r.parsed.confidence == "HIGH")
+        confidence_medium = sum(1 for r in run.results if r.parsed.confidence == "MEDIUM")
+        confidence_low = sum(1 for r in run.results if r.parsed.confidence == "LOW")
+        non_high_confidence_count = total - confidence_high
+        non_high_confidence_rate = non_high_confidence_count / total
+
+        latencies = [r.generation.latency_ms for r in run.results]
+        ttfts = [r.generation.time_to_first_token_ms for r in run.results]
+        tokens = [r.generation.tokens_generated for r in run.results]
+
+        avg_latency_ms = statistics.mean(latencies)
+        p50_latency_ms = statistics.median(latencies)
+        p95_latency_ms = self._percentile(latencies, 95) if len(latencies) >= 2 else latencies[0]
+        avg_ttft_ms = statistics.mean(ttfts)
+        avg_tokens_generated = statistics.mean(tokens)
+
+        return ReportMetrics(
+            total_documents=total,
+            self_check_pass_rate=self_check_pass_rate,
+            self_check_fail_count=self_check_fail_count,
+            ground_truth_available=has_ground_truth,
+            replacement_count_mismatch=replacement_count_mismatch,
+            replacement_count_mismatch_rate=replacement_count_mismatch_rate,
+            actual_count_match_count=actual_count_match_count,
+            actual_count_match_rate=actual_count_match_rate,
+            missed_pii_count=missed_pii_count,
+            missed_pii_rate=missed_pii_rate,
+            text_match_count=text_match_count,
+            text_match_rate=text_match_rate,
+            confidence_high=confidence_high,
+            confidence_medium=confidence_medium,
+            confidence_low=confidence_low,
+            non_high_confidence_count=non_high_confidence_count,
+            non_high_confidence_rate=non_high_confidence_rate,
+            avg_latency_ms=avg_latency_ms,
+            p50_latency_ms=p50_latency_ms,
+            p95_latency_ms=p95_latency_ms,
+            avg_ttft_ms=avg_ttft_ms,
+            avg_tokens_generated=avg_tokens_generated,
+            total_time_seconds=run.total_time_seconds,
+        )
+
+    def generate_markdown(
         self,
-        before_result: BenchmarkResult,
-        after_result: BenchmarkResult,
-        before_speed: SpeedMetrics,
-        after_speed: SpeedMetrics,
-        before_quality: QualityMetrics | None,
-        after_quality: QualityMetrics | None,
-        format_result_before: FormatResult | None,
-        format_result_after: FormatResult | None,
-        judge_report: JudgeReport | None,
+        metrics: ReportMetrics,
+        run: RedactionRun,
         output_path: Path,
     ) -> Path:
+        """Generate a markdown report file in Russian.
+
+        Args:
+            metrics: Pre-computed aggregate metrics.
+            run: The redaction run for per-document details.
+            output_path: Where to write the markdown file.
+
+        Returns:
+            Path to the generated report.
+        """
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        plot_dir = output_path.parent / "plots"
-        plot_dir.mkdir(exist_ok=True)
 
-        plot_paths: list[Path] = []
-        plot_paths.extend(self._write_speed_plots(before_speed, after_speed, plot_dir))
-        if before_quality and after_quality:
-            plot_paths.append(self._write_quality_plot(before_quality, after_quality, plot_dir))
-        if format_result_before and format_result_after:
-            plot_paths.append(self._write_format_plot(format_result_before, format_result_after, plot_dir))
-        if judge_report:
-            plot_paths.append(self._write_judge_plot(judge_report, plot_dir))
+        lines: list[str] = []
+        lines.append("# Отчёт о маскировании персональных данных (PII)")
+        lines.append("")
+        lines.append(f"**Дата:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        lines.append(f"**Модель:** {run.model_path}")
+        lines.append(f"**Общее время:** {metrics.total_time_seconds:.1f} с")
+        lines.append("")
 
-        md = self._build_markdown(
-            before_result, after_result,
-            before_speed, after_speed,
-            before_quality, after_quality,
-            format_result_before, format_result_after,
-            judge_report,
-            plot_paths,
-        )
+        self._write_summary_section(lines, metrics)
+        self._write_self_check_section(lines, metrics)
 
-        output_path.write_text(md, encoding="utf-8")
-        logger.info("Report written to %s", output_path)
+        if metrics.ground_truth_available:
+            self._write_ground_truth_section(lines, metrics)
+
+        self._write_confidence_section(lines, metrics)
+        self._write_performance_section(lines, metrics)
+        self._write_per_document_table(lines, run)
+
+        content = "\n".join(lines)
+        with open(output_path, "w", encoding="utf-8") as f:
+            f.write(content)
+
+        logger.info("Report generated: %s", output_path)
         return output_path
 
-    def _build_markdown(
-        self,
-        before_result: BenchmarkResult,
-        after_result: BenchmarkResult,
-        before_speed: SpeedMetrics,
-        after_speed: SpeedMetrics,
-        before_quality: QualityMetrics | None,
-        after_quality: QualityMetrics | None,
-        format_before: FormatResult | None,
-        format_after: FormatResult | None,
-        judge_report: JudgeReport | None,
-        plot_paths: list[Path],
-    ) -> str:
-        sections: list[str] = []
-        sections.append("# Benchmark Comparison Report\n")
-        sections.append(f"**Before**: `{before_result.model_path}` ({before_result.timestamp})  ")
-        sections.append(f"**After**: `{after_result.model_path}` ({after_result.timestamp})\n")
-
-        sections.append("## 1. Summary\n")
-        sections.append(self._summary_table(before_speed, after_speed, before_quality, after_quality))
-        sections.append("")
-
-        if plot_paths:
-            sections.append("## 2. Speed Comparison\n")
-            for p in plot_paths:
-                rel = p.relative_to(p.parent.parent)
-                sections.append(f"![{p.stem}]({rel})\n")
-
-        sections.append("## 3. Quality Metrics\n")
-        sections.append(self._quality_section(before_quality, after_quality))
-        sections.append("")
-
-        sections.append("## 4. Format Compliance\n")
-        sections.append(self._format_section(format_before, format_after))
-        sections.append("")
-
-        if judge_report:
-            sections.append("## 5. LLM Judge Results\n")
-            sections.append(self._judge_section(judge_report))
-            sections.append("")
-
-        sections.append("## 6. Per-Sample Detail\n")
-        sections.append(self._detail_table(before_result, after_result))
-
-        return "\n".join(sections)
-
-    def _summary_table(
-        self,
-        before: SpeedMetrics,
-        after: SpeedMetrics,
-        before_q: QualityMetrics | None,
-        after_q: QualityMetrics | None,
-    ) -> str:
-        rows = [
-            "| Metric | Before | After | Delta |",
-            "|--------|--------|-------|-------|",
-            f"| Avg Latency (ms) | {before.avg_latency_ms:.1f} | {after.avg_latency_ms:.1f} "
-            f"| {after.avg_latency_ms - before.avg_latency_ms:+.1f} |",
-            f"| P50 Latency (ms) | {before.p50_latency_ms:.1f} | {after.p50_latency_ms:.1f} "
-            f"| {after.p50_latency_ms - before.p50_latency_ms:+.1f} |",
-            f"| P95 Latency (ms) | {before.p95_latency_ms:.1f} | {after.p95_latency_ms:.1f} "
-            f"| {after.p95_latency_ms - before.p95_latency_ms:+.1f} |",
-            f"| Throughput (tok/s) | {before.avg_throughput_tps:.2f} | {after.avg_throughput_tps:.2f} "
-            f"| {after.avg_throughput_tps - before.avg_throughput_tps:+.2f} |",
-            f"| Avg TTFT (ms) | {before.avg_ttft_ms or 'N/A'} | {after.avg_ttft_ms or 'N/A'} "
-            f"| {(after.avg_ttft_ms or 0) - (before.avg_ttft_ms or 0):+.1f} |",
-            f"| Total Tokens | {before.total_tokens} | {after.total_tokens} "
-            f"| {after.total_tokens - before.total_tokens:+d} |",
-        ]
-        if before_q and after_q:
-            bleu_delta = (after_q.avg_bleu or 0) - (before_q.avg_bleu or 0)
-            rouge_delta = (after_q.avg_rouge_l or 0) - (before_q.avg_rouge_l or 0)
-            rows.append(
-                f"| Avg BLEU | {before_q.avg_bleu or 'N/A'} | {after_q.avg_bleu or 'N/A'} "
-                f"| {bleu_delta:+.2f} |"
-            )
-            rows.append(
-                f"| Avg ROUGE-L | {before_q.avg_rouge_l or 'N/A'} | {after_q.avg_rouge_l or 'N/A'} "
-                f"| {rouge_delta:+.4f} |"
-            )
-            rows.append(
-                f"| Exact Match | {before_q.exact_match_count}/{before_q.total_samples} "
-                f"| {after_q.exact_match_count}/{after_q.total_samples} |"
-            )
-        return "\n".join(rows)
-
-    def _quality_section(
-        self, before_q: QualityMetrics | None, after_q: QualityMetrics | None
-    ) -> str:
-        if not before_q and not after_q:
-            return "No quality metrics available (no expected answers in dataset).\n"
-        parts: list[str] = []
-        if before_q:
-            parts.append(
-                f"**Before** — BLEU: {before_q.avg_bleu:.2f}, ROUGE-L: {before_q.avg_rouge_l:.4f}, "
-                f"Exact Match: {before_q.exact_match_count}/{before_q.total_samples}"
-            )
-        if after_q:
-            parts.append(
-                f"**After** — BLEU: {after_q.avg_bleu:.2f}, ROUGE-L: {after_q.avg_rouge_l:.4f}, "
-                f"Exact Match: {after_q.exact_match_count}/{after_q.total_samples}"
-            )
-        return "\n".join(parts) + "\n"
-
-    def _format_section(
-        self, fb: FormatResult | None, fa: FormatResult | None
-    ) -> str:
-        if not fb and not fa:
-            return "No format checks performed.\n"
-        parts: list[str] = []
-        if fb:
-            parts.append(f"**Before** — {fb.valid}/{fb.total} valid ({fb.compliance_rate:.1%})")
-        if fa:
-            parts.append(f"**After** — {fa.valid}/{fa.total} valid ({fa.compliance_rate:.1%})")
-        return "\n".join(parts) + "\n"
-
-    def _judge_section(self, report: JudgeReport) -> str:
-        lines = [
-            f"| Metric | Value |",
-            f"|--------|-------|",
-            f"| Before Wins | {report.before_wins} |",
-            f"| After Wins | {report.after_wins} |",
-            f"| Ties | {report.ties} |",
-            f"| Avg Before Score | {report.avg_before_score:.2f} |" if report.avg_before_score else "| Avg Before Score | N/A |",
-            f"| Avg After Score | {report.avg_after_score:.2f} |" if report.avg_after_score else "| Avg After Score | N/A |",
-        ]
-        return "\n".join(lines) + "\n"
-
-    def _detail_table(
-        self, before: BenchmarkResult, after: BenchmarkResult
-    ) -> str:
-        header = "| # | Prompt | Before Latency | After Latency | Before Tokens | After Tokens |"
-        sep = "|---|--------|----------------|---------------|---------------|-------------|"
-        rows = [header, sep]
-
-        b_map = {s.sample_index: s for s in before.sample_results}
-        a_map = {s.sample_index: s for s in after.sample_results}
-        all_indices = sorted(set(b_map) | set(a_map))
-
-        for idx in all_indices:
-            b = b_map.get(idx)
-            a = a_map.get(idx)
-            source = b or a
-            assert source is not None
-            prompt = source.prompt[:50].replace("|", "\\|")
-            bl = f"{b.latency_ms:.1f}" if b else "—"
-            al = f"{a.latency_ms:.1f}" if a else "—"
-            bt = str(b.tokens_generated) if b else "—"
-            at = str(a.tokens_generated) if a else "—"
-            rows.append(f"| {idx} | {prompt} | {bl} | {al} | {bt} | {at} |")
-
-        return "\n".join(rows) + "\n"
-
-    def _write_speed_plots(
-        self, before: SpeedMetrics, after: SpeedMetrics, plot_dir: Path
-    ) -> list[Path]:
-        paths: list[Path] = []
-        paths.append(self._bar_chart(
-            ["Avg Latency", "P50", "P95", "P99"],
-            [before.avg_latency_ms, before.p50_latency_ms, before.p95_latency_ms, before.p99_latency_ms],
-            [after.avg_latency_ms, after.p50_latency_ms, after.p95_latency_ms, after.p99_latency_ms],
-            "Latency (ms)", "Latency Comparison", plot_dir / "latency.png",
-        ))
-        paths.append(self._bar_chart(
-            ["Throughput"],
-            [before.avg_throughput_tps],
-            [after.avg_throughput_tps],
-            "Tokens/sec", "Throughput Comparison", plot_dir / "throughput.png",
-        ))
-        if before.avg_ttft_ms is not None and after.avg_ttft_ms is not None:
-            paths.append(self._bar_chart(
-                ["Avg TTFT"],
-                [before.avg_ttft_ms],
-                [after.avg_ttft_ms],
-                "ms", "Time-to-First-Token", plot_dir / "ttft.png",
-            ))
-        return paths
-
-    def _write_quality_plot(
-        self, before: QualityMetrics, after: QualityMetrics, plot_dir: Path
-    ) -> Path:
-        labels: list[str] = []
-        b_vals: list[float] = []
-        a_vals: list[float] = []
-        if before.avg_bleu is not None and after.avg_bleu is not None:
-            labels.append("BLEU")
-            b_vals.append(before.avg_bleu)
-            a_vals.append(after.avg_bleu)
-        if before.avg_rouge_l is not None and after.avg_rouge_l is not None:
-            labels.append("ROUGE-L")
-            b_vals.append(before.avg_rouge_l * 100)
-            a_vals.append(after.avg_rouge_l * 100)
-        return self._bar_chart(
-            labels, b_vals, a_vals, "Score", "Quality Comparison", plot_dir / "quality.png",
+    def _empty_metrics(self) -> ReportMetrics:
+        """Return zeroed-out metrics for an empty run."""
+        return ReportMetrics(
+            total_documents=0,
+            self_check_pass_rate=0.0,
+            self_check_fail_count=0,
+            ground_truth_available=False,
+            replacement_count_mismatch=0,
+            replacement_count_mismatch_rate=0.0,
+            actual_count_match_count=0,
+            actual_count_match_rate=0.0,
+            missed_pii_count=0,
+            missed_pii_rate=0.0,
+            text_match_count=0,
+            text_match_rate=0.0,
+            confidence_high=0,
+            confidence_medium=0,
+            confidence_low=0,
+            non_high_confidence_count=0,
+            non_high_confidence_rate=0.0,
+            avg_latency_ms=0.0,
+            p50_latency_ms=0.0,
+            p95_latency_ms=0.0,
+            avg_ttft_ms=0.0,
+            avg_tokens_generated=0.0,
+            total_time_seconds=0.0,
         )
 
-    def _write_format_plot(
-        self, fb: FormatResult, fa: FormatResult, plot_dir: Path
-    ) -> Path:
-        return self._bar_chart(
-            ["Valid", "Invalid"],
-            [fb.valid, fb.invalid],
-            [fa.valid, fa.invalid],
-            "Count", "Format Compliance", plot_dir / "format.png",
+    def _write_summary_section(self, lines: list[str], metrics: ReportMetrics) -> None:
+        """Append the summary section to the report."""
+        lines.append("## Сводка")
+        lines.append("")
+        lines.append(f"- **Всего обработано документов:** {metrics.total_documents}")
+        lines.append(
+            f"- **Успешная самопроверка:** {metrics.self_check_pass_rate:.1%}"
         )
-
-    def _write_judge_plot(self, report: JudgeReport, plot_dir: Path) -> Path:
-        return self._bar_chart(
-            ["Before Wins", "After Wins", "Ties"],
-            [report.before_wins, report.after_wins, report.ties],
-            None,
-            "Count", "LLM Judge Results", plot_dir / "judge.png",
-            single_color="#4c78a8",
+        lines.append(
+            f"- **Не-HIGH уверенность:** {metrics.non_high_confidence_rate:.1%}"
         )
+        lines.append("")
 
-    @staticmethod
-    def _bar_chart(
-        labels: list[str],
-        before_vals: list[float],
-        after_vals: list[float] | None,
-        ylabel: str,
-        title: str,
-        path: Path,
-        single_color: str | None = None,
-    ) -> Path:
-        fig, ax = plt.subplots(figsize=(8, 5))
-        x = range(len(labels))
-        width = 0.35
+    def _write_self_check_section(self, lines: list[str], metrics: ReportMetrics) -> None:
+        """Append the self-check accuracy section."""
+        lines.append("## Точность самопроверки")
+        lines.append("")
+        lines.append(
+            f"Заявленное моделью количество замен совпало с фактическим числом `[####]` в тексте "
+            f"в **{metrics.self_check_pass_rate:.1%}** случаев."
+        )
+        lines.append("")
+        lines.append(f"| Метрика | Значение |")
+        lines.append(f"|---------|----------|")
+        lines.append(f"| Успешно | {metrics.total_documents - metrics.self_check_fail_count} |")
+        lines.append(f"| Неудачно | {metrics.self_check_fail_count} |")
+        lines.append(f"| Доля успехов | {metrics.self_check_pass_rate:.1%} |")
+        lines.append("")
 
-        if after_vals is not None and single_color is None:
-            ax.bar([i - width / 2 for i in x], before_vals, width, label="Before", color="#4c78a8")
-            ax.bar([i + width / 2 for i in x], after_vals, width, label="After", color="#e45756")
-            ax.legend()
-        else:
-            vals = before_vals
-            ax.bar(x, vals, color=single_color or "#4c78a8")
+    def _write_ground_truth_section(self, lines: list[str], metrics: ReportMetrics) -> None:
+        """Append the PII detection accuracy section (ground truth comparison)."""
+        lines.append("## Точность обнаружения PII (по ground truth)")
+        lines.append("")
+        lines.append(
+            f"Сравнение с эталонными данными (ground truth)."
+        )
+        lines.append("")
+        lines.append(f"| Метрика | Значение |")
+        lines.append(f"|---------|----------|")
+        lines.append(
+            f"| Совпадение фактического количества с ожидаемым | {metrics.actual_count_match_count} "
+            f"({metrics.actual_count_match_rate:.1%}) |"
+        )
+        lines.append(
+            f"| Несовпадение заявленного с ожидаемым | {metrics.replacement_count_mismatch} "
+            f"({metrics.replacement_count_mismatch_rate:.1%}) |"
+        )
+        lines.append(
+            f"| Пропущенная PII | {metrics.missed_pii_count} "
+            f"({metrics.missed_pii_rate:.1%}) |"
+        )
+        lines.append(
+            f"| Полное текстовое совпадение | {metrics.text_match_count} "
+            f"({metrics.text_match_rate:.1%}) |"
+        )
+        lines.append("")
 
-        ax.set_xticks(list(x))
-        ax.set_xticklabels(labels)
-        ax.set_ylabel(ylabel)
-        ax.set_title(title)
-        fig.tight_layout()
-        fig.savefig(path, dpi=150)
-        plt.close(fig)
-        return path
+    def _write_confidence_section(self, lines: list[str], metrics: ReportMetrics) -> None:
+        """Append the confidence distribution section."""
+        lines.append("## Распределение уверенности")
+        lines.append("")
+        lines.append(f"| Уровень | Кол-во | Доля |")
+        lines.append(f"|---------|-------|------|")
+        if metrics.total_documents > 0:
+            lines.append(
+                f"| HIGH | {metrics.confidence_high} "
+                f"| {metrics.confidence_high / metrics.total_documents:.1%} |"
+            )
+            lines.append(
+                f"| MEDIUM | {metrics.confidence_medium} "
+                f"| {metrics.confidence_medium / metrics.total_documents:.1%} |"
+            )
+            lines.append(
+                f"| LOW | {metrics.confidence_low} "
+                f"| {metrics.confidence_low / metrics.total_documents:.1%} |"
+            )
+        lines.append("")
+
+    def _write_performance_section(self, lines: list[str], metrics: ReportMetrics) -> None:
+        """Append the performance metrics section."""
+        lines.append("## Производительность")
+        lines.append("")
+        lines.append(f"| Метрика | Значение |")
+        lines.append(f"|---------|----------|")
+        lines.append(f"| Средняя задержка (latency) | {metrics.avg_latency_ms:.0f} мс |")
+        lines.append(f"| P50 latency | {metrics.p50_latency_ms:.0f} мс |")
+        lines.append(f"| P95 latency | {metrics.p95_latency_ms:.0f} мс |")
+        lines.append(f"| Средний TTFT | {metrics.avg_ttft_ms:.0f} мс |")
+        lines.append(f"| Среднее кол-во токенов | {metrics.avg_tokens_generated:.1f} |")
+        lines.append(f"| Общее время | {metrics.total_time_seconds:.1f} с |")
+        lines.append("")
+
+    def _write_per_document_table(self, lines: list[str], run: RedactionRun) -> None:
+        """Append the per-document details table."""
+        lines.append("## Детали по документам")
+        lines.append("")
+        lines.append("| ID | Ожид. | Факт | Совпад. | Уверенность | Задержка (мс) | Факт=Ожид. |")
+        lines.append("|----|-------|------|---------|------------|---------------|------------|")
+
+        for result in run.results:
+            actual_match_str = (
+                "✓" if result.validation.actual_count_match is True
+                else "✗" if result.validation.actual_count_match is False
+                else "—"
+            )
+            lines.append(
+                f"| {result.sample_id} "
+                f"| {result.validation.expected_replacements if result.validation.expected_replacements is not None else '—'} "
+                f"| {result.validation.actual_count} "
+                f"| {'✓' if result.validation.count_match else '✗'} "
+                f"| {result.parsed.confidence} "
+                f"| {result.generation.latency_ms:.0f} "
+                f"| {actual_match_str} |"
+            )
+        lines.append("")
+        lines.append("**Пояснения к колонкам:**")
+        lines.append("")
+        lines.append("- **ID** — идентификатор документа")
+        lines.append("- **Ожид.** — ожидаемое количество замен из ground truth")
+        lines.append("- **Факт** — фактическое количество `[####]` в сгенерированном тексте")
+        lines.append("- **Совпад.** — ✓ если заявленное число равно факту, ✗ если нет")
+        lines.append("- **Уверенность** — самооценка модели: HIGH/MEDIUM/LOW")
+        lines.append("- **Задержка (мс)** — время генерации ответа")
+        lines.append("- **Факт=Ожид.** — ✓ если фактические замены соответствуют ожидаемым, — если нет данных")
+        lines.append("")
+
+    def _percentile(self, data: list[float], percentile: int) -> float:
+        """Compute the given percentile from a list of floats."""
+        sorted_data = sorted(data)
+        k = (len(sorted_data) - 1) * (percentile / 100.0)
+        lower = int(k)
+        upper = lower + 1
+        if upper >= len(sorted_data):
+            return sorted_data[lower]
+        weight = k - lower
+        return sorted_data[lower] * (1 - weight) + sorted_data[upper] * weight
