@@ -1,19 +1,20 @@
-# PII Redaction Configuration
-# All tunable parameters live here. No magic numbers in code.
+# Intent Classification Configuration
+# Stage 1: Ollama embeddings + hardcoded exemplars.
+# Stage 2: DeepSeek via Yandex Cloud.
+# Stage 3: If stage 2 is not confident enough, fallback to HUMAN.
 
 models:
-  local:
-    provider: "mlx"
-    path: "./mlx_models/Qwen3.5-9B-4bit"
-    max_tokens: 10096
-    temperature: 0.1
-    top_p: 0.95
-    repeat_penalty: 1.1
+  micro:
+    provider: "ollama"
+    ollama:
+      model: "nomic-embed-text"
+      base_url: "http://localhost:11434"
+      timeout_seconds: 30.0
 
   major:
     provider: "yandex_cloud"
     max_tokens: 4096
-    temperature: 0.1
+    temperature: 0.0
     top_p: 0.95
     yandex_cloud:
       folder_id: "folder_id"
@@ -27,120 +28,14 @@ data:
   output_dir: "./data/output"
   reports_dir: "./reports"
 
-redaction:
-  replacement: "[####]"
-  pii_types:
-    - passport
-    - phone
-    - name
-    - card_number
-
-pipeline:
-  stages:
-    - name: "stage1_analyze_normalize"
-      model_ref: "local"
-      prompt:
-        system_prompt: |
-          Ты выполняешь этап 1 из 3: анализ и нормализация входного документа для маскирования PII.
-          Верни строго один JSON-объект без markdown, code fences, reasoning и пояснений.
-          Разрешенные pii_type_hint: {pii_types_json}
-
-          Схема ответа:
-          {{
-            "normalized_text": "string",
-            "language": "ru|other",
-            "contains_pii": true,
-            "candidates": [
-              {{
-                "id": "c1",
-                "text": "string",
-                "context": "string",
-                "pii_type_hint": "passport|phone|name|card_number|unknown"
-              }}
-            ]
-          }}
-
-          Правила:
-          - normalized_text должен содержать исходный текст без смысловых изменений.
-          - candidates должен перечислять все потенциальные PII-кандидаты.
-          - Поле candidates всегда должно быть JSON-массивом, даже если кандидат один.
-          - Если PII нет, верни contains_pii=false и candidates=[].
-          - Не придумывай кандидатов, которых нет в тексте.
-        user_template: |
-          Выполни этап 1: анализ и нормализация.
-
-          Исходный текст:
-          {text}
-
-    - name: "stage2_decide_classify"
-      model_ref: "local"
-      prompt:
-        system_prompt: |
-          Ты выполняешь этап 2 из 3: принятие решения и классификация PII-кандидатов.
-          Используй исходный текст и JSON этапа 1.
-          Верни строго один JSON-объект без markdown, code fences, reasoning и пояснений.
-          Разрешенные pii_type: {pii_types_json}
-
-          Схема ответа:
-          {{
-            "contains_pii": true,
-            "document_confidence": "HIGH|MEDIUM|LOW",
-            "decisions": [
-              {{
-                "id": "c1",
-                "text": "string",
-                "action": "redact|keep",
-                "pii_type": "passport|phone|name|card_number|none",
-                "confidence": "HIGH|MEDIUM|LOW"
-              }}
-            ]
-          }}
-
-          Правила:
-          - Для каждого кандидата из этапа 1 должен быть ровно один объект decisions.
-          - Поле decisions всегда должно быть JSON-массивом, даже если решение одно.
-          - action=redact только если элемент действительно является PII.
-          - action=keep только если элемент точно не нужно маскировать.
-          - pii_type=none только при action=keep.
-        user_template: |
-          Выполни этап 2: принятие решения и классификация.
-
-          Исходный текст:
-          {text}
-
-          JSON этапа 1:
-          {stage1_json}
-
-    - name: "stage3_render_result"
-      model_ref: "local"
-      prompt:
-        system_prompt: |
-          Ты выполняешь этап 3 из 3: формирование итогового текста с маскированием PII.
-          Используй исходный текст, JSON этапа 1 и JSON этапа 2.
-          Верни строго один JSON-объект без markdown, code fences, reasoning и пояснений.
-
-          Схема ответа:
-          {{
-            "redacted_text": "string",
-            "replacement_count": 0,
-            "confidence": "HIGH|MEDIUM|LOW"
-          }}
-
-          Правила:
-          - Заменяй на {replacement} только элементы, для которых в этапе 2 action=redact.
-          - Не изменяй остальной текст.
-          - replacement_count должен точно совпадать с количеством вхождений {replacement} в redacted_text.
-          - confidence должен отражать итоговую уверенность по документу.
-        user_template: |
-          Выполни этап 3: сформируй итоговый redacted_text.
-
-          Исходный текст:
-          {text}
-
-          JSON этапа 1:
-          {stage1_json}
-
-          JSON этапа 2:
-          {stage2_json}
+routing:
+  similarity_threshold: 0.82
+  llm_accept_confidence: "HIGH"
+  llm_labels:
+    - ORDER_STATUS
+    - REFUND
+    - HUMAN
+    - COMPLEX_ISSUE
+    - SPAM
 
 seed: 42

@@ -1,0 +1,2847 @@
+{
+  "metadata": {
+    "config_path": "configs/config.yaml",
+    "input_path": "data/input/samples.jsonl",
+    "pipeline_models": {
+      "stage1_embedding_router": "http://localhost:11434/nomic-embed-text",
+      "stage2_llm_fallback": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+      "stage3_human_fallback": "rule://fallback/HUMAN"
+    },
+    "total_queries": 48,
+    "total_time_seconds": 612.3995732920012
+  },
+  "results": [
+    {
+      "sample_id": "query_001",
+      "query": "где мой заказ 12345",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8560929876076506,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 19.34100000653416,
+      "tokens_generated": 0,
+      "ttft_ms": 19.34100000653416,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8560929876076506,\n  \"best_exemplar_query\": \"где мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.8560929876076506\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7622020844044622\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7516092261199928\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8560929876076506,
+            "best_exemplar_query": "где мой заказ",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.8560929876076506
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7622020844044622
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7516092261199928
+              }
+            ]
+          },
+          "generation_time_ms": 19.34100000653416,
+          "tokens_generated": 0,
+          "ttft_ms": 19.34100000653416
+        }
+      ]
+    },
+    {
+      "sample_id": "query_002",
+      "query": "когда доставят мой заказ",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.9614473834806826,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 19.667582935653627,
+      "tokens_generated": 0,
+      "ttft_ms": 19.667582935653627,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.9614473834806826,\n  \"best_exemplar_query\": \"когда доставят заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.9614473834806826\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.9033096319743625\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.865605703488122\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.9614473834806826,
+            "best_exemplar_query": "когда доставят заказ",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.9614473834806826
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.9033096319743625
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.865605703488122
+              }
+            ]
+          },
+          "generation_time_ms": 19.667582935653627,
+          "tokens_generated": 0,
+          "ttft_ms": 19.667582935653627
+        }
+      ]
+    },
+    {
+      "sample_id": "query_003",
+      "query": "посылка застряла, хочу узнать статус",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.9020793006171341,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 19.096167059615254,
+      "tokens_generated": 0,
+      "ttft_ms": 19.096167059615254,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.9020793006171341,\n  \"best_exemplar_query\": \"хочу узнать где посылка\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.9020793006171341\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.8134434690011312\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.8047245214442327\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.9020793006171341,
+            "best_exemplar_query": "хочу узнать где посылка",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.9020793006171341
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.8134434690011312
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.8047245214442327
+              }
+            ]
+          },
+          "generation_time_ms": 19.096167059615254,
+          "tokens_generated": 0,
+          "ttft_ms": 19.096167059615254
+        }
+      ]
+    },
+    {
+      "sample_id": "query_004",
+      "query": "хочу вернуть деньги за заказ",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.9236022097655334,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 18.189250025898218,
+      "tokens_generated": 0,
+      "ttft_ms": 18.189250025898218,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.9236022097655334,\n  \"best_exemplar_query\": \"хочу вернуть деньги\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.9236022097655334\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.8687685667630134\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.8514916652925173\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.9236022097655334,
+            "best_exemplar_query": "хочу вернуть деньги",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.9236022097655334
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.8687685667630134
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.8514916652925173
+              }
+            ]
+          },
+          "generation_time_ms": 18.189250025898218,
+          "tokens_generated": 0,
+          "ttft_ms": 18.189250025898218
+        }
+      ]
+    },
+    {
+      "sample_id": "query_005",
+      "query": "отмените покупку и верните оплату",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8803344535837325,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 18.44370795879513,
+      "tokens_generated": 0,
+      "ttft_ms": 18.44370795879513,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8803344535837325,\n  \"best_exemplar_query\": \"отмените заказ и верните оплату\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"отмените заказ и верните оплату\",\n      \"similarity\": 0.8803344535837325\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"соедините с оператором\",\n      \"similarity\": 0.7755992124210951\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.740636603813769\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8803344535837325,
+            "best_exemplar_query": "отмените заказ и верните оплату",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "отмените заказ и верните оплату",
+                "similarity": 0.8803344535837325
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "соедините с оператором",
+                "similarity": 0.7755992124210951
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.740636603813769
+              }
+            ]
+          },
+          "generation_time_ms": 18.44370795879513,
+          "tokens_generated": 0,
+          "ttft_ms": 18.44370795879513
+        }
+      ]
+    },
+    {
+      "sample_id": "query_006",
+      "query": "где возврат денег на карту",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8978944475858346,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 18.46916601061821,
+      "tokens_generated": 0,
+      "ttft_ms": 18.46916601061821,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8978944475858346,\n  \"best_exemplar_query\": \"верните деньги на карту\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"верните деньги на карту\",\n      \"similarity\": 0.8978944475858346\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.8680302131343016\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.8078863894311074\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8978944475858346,
+            "best_exemplar_query": "верните деньги на карту",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "верните деньги на карту",
+                "similarity": 0.8978944475858346
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.8680302131343016
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.8078863894311074
+              }
+            ]
+          },
+          "generation_time_ms": 18.46916601061821,
+          "tokens_generated": 0,
+          "ttft_ms": 18.46916601061821
+        }
+      ]
+    },
+    {
+      "sample_id": "query_007",
+      "query": "соедините с оператором, пожалуйста",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.9366147557516432,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 18.176292069256306,
+      "tokens_generated": 0,
+      "ttft_ms": 18.176292069256306,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.9366147557516432,\n  \"best_exemplar_query\": \"соедините с оператором\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"соедините с оператором\",\n      \"similarity\": 0.9366147557516432\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"оператор пожалуйста\",\n      \"similarity\": 0.8763006944333005\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.81151567687693\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.9366147557516432,
+            "best_exemplar_query": "соедините с оператором",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "соедините с оператором",
+                "similarity": 0.9366147557516432
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "оператор пожалуйста",
+                "similarity": 0.8763006944333005
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.81151567687693
+              }
+            ]
+          },
+          "generation_time_ms": 18.176292069256306,
+          "tokens_generated": 0,
+          "ttft_ms": 18.176292069256306
+        }
+      ]
+    },
+    {
+      "sample_id": "query_008",
+      "query": "хочу поговорить с человеком",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 1.0000000000000002,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 17.393500078469515,
+      "tokens_generated": 0,
+      "ttft_ms": 17.393500078469515,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 1.0000000000000002,\n  \"best_exemplar_query\": \"хочу поговорить с человеком\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"хочу поговорить с человеком\",\n      \"similarity\": 1.0000000000000002\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.8491201700577474\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.8368269418045073\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 1.0000000000000002,
+            "best_exemplar_query": "хочу поговорить с человеком",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "хочу поговорить с человеком",
+                "similarity": 1.0000000000000002
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.8491201700577474
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.8368269418045073
+              }
+            ]
+          },
+          "generation_time_ms": 17.393500078469515,
+          "tokens_generated": 0,
+          "ttft_ms": 17.393500078469515
+        }
+      ]
+    },
+    {
+      "sample_id": "query_009",
+      "query": "переведите меня на менеджера",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8737410195495512,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 19.636375014670193,
+      "tokens_generated": 0,
+      "ttft_ms": 19.636375014670193,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.8737410195495512,\n  \"best_exemplar_query\": \"можно связаться с менеджером\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"можно связаться с менеджером\",\n      \"similarity\": 0.8737410195495512\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.7747392290433245\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"нужен возврат средств\",\n      \"similarity\": 0.7514034608495229\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.8737410195495512,
+            "best_exemplar_query": "можно связаться с менеджером",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "можно связаться с менеджером",
+                "similarity": 0.8737410195495512
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.7747392290433245
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "нужен возврат средств",
+                "similarity": 0.7514034608495229
+              }
+            ]
+          },
+          "generation_time_ms": 19.636375014670193,
+          "tokens_generated": 0,
+          "ttft_ms": 19.636375014670193
+        }
+      ]
+    },
+    {
+      "sample_id": "query_010",
+      "query": "у меня списали деньги дважды и заказ потерялся, что делать",
+      "predicted_intent": "REFUND",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": false,
+      "route": "embedding",
+      "similarity": 0.8253241809082104,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 22.281707962974906,
+      "tokens_generated": 0,
+      "ttft_ms": 22.281707962974906,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8253241809082104,\n  \"best_exemplar_query\": \"отмените заказ и верните оплату\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"отмените заказ и верните оплату\",\n      \"similarity\": 0.8253241809082104\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.8167442802866762\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"можно связаться с менеджером\",\n      \"similarity\": 0.816681235398325\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8253241809082104,
+            "best_exemplar_query": "отмените заказ и верните оплату",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "отмените заказ и верните оплату",
+                "similarity": 0.8253241809082104
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.8167442802866762
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "можно связаться с менеджером",
+                "similarity": 0.816681235398325
+              }
+            ]
+          },
+          "generation_time_ms": 22.281707962974906,
+          "tokens_generated": 0,
+          "ttft_ms": 22.281707962974906
+        }
+      ]
+    },
+    {
+      "sample_id": "query_011",
+      "query": "товар приехал сломанным, нужен возврат и жалоба",
+      "predicted_intent": "COMPLEX_ISSUE",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.8091816980839333,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 47642.97054207418,
+      "tokens_generated": 1207,
+      "ttft_ms": 22.74445805232972,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8091816980839333,\n  \"best_exemplar_query\": \"нужен возврат средств\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"нужен возврат средств\",\n      \"similarity\": 0.8091816980839333\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.774927768219296\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.7658725626894698\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8091816980839333,
+            "best_exemplar_query": "нужен возврат средств",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "нужен возврат средств",
+                "similarity": 0.8091816980839333
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.774927768219296
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.7658725626894698
+              }
+            ]
+          },
+          "generation_time_ms": 22.74445805232972,
+          "tokens_generated": 0,
+          "ttft_ms": 22.74445805232972
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"COMPLEX_ISSUE\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "COMPLEX_ISSUE",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 47620.22608402185,
+          "tokens_generated": 1207,
+          "ttft_ms": 47620.22608402185
+        }
+      ]
+    },
+    {
+      "sample_id": "query_012",
+      "query": "мне не пришел заказ и еще не вернули деньги за прошлый",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": false,
+      "route": "embedding",
+      "similarity": 0.9061749312152277,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 64.85141697339714,
+      "tokens_generated": 0,
+      "ttft_ms": 64.85141697339714,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.9061749312152277,\n  \"best_exemplar_query\": \"заказ еще не приехал\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"заказ еще не приехал\",\n      \"similarity\": 0.9061749312152277\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"отмените заказ и верните оплату\",\n      \"similarity\": 0.8263351477698558\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.8216635727301977\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.9061749312152277,
+            "best_exemplar_query": "заказ еще не приехал",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "заказ еще не приехал",
+                "similarity": 0.9061749312152277
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "отмените заказ и верните оплату",
+                "similarity": 0.8263351477698558
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.8216635727301977
+              }
+            ]
+          },
+          "generation_time_ms": 64.85141697339714,
+          "tokens_generated": 0,
+          "ttft_ms": 64.85141697339714
+        }
+      ]
+    },
+    {
+      "sample_id": "query_013",
+      "query": "купите мои курсы по крипте и арбитражу",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.703940927959245,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 17204.53070884105,
+      "tokens_generated": 589,
+      "ttft_ms": 22.76229194831103,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.703940927959245,\n  \"best_exemplar_query\": \"отмените заказ и верните оплату\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"отмените заказ и верните оплату\",\n      \"similarity\": 0.703940927959245\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"нужен возврат средств\",\n      \"similarity\": 0.6978302179712468\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"верните деньги на карту\",\n      \"similarity\": 0.6974821053555479\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.703940927959245,
+            "best_exemplar_query": "отмените заказ и верните оплату",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "отмените заказ и верните оплату",
+                "similarity": 0.703940927959245
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "нужен возврат средств",
+                "similarity": 0.6978302179712468
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "верните деньги на карту",
+                "similarity": 0.6974821053555479
+              }
+            ]
+          },
+          "generation_time_ms": 22.76229194831103,
+          "tokens_generated": 0,
+          "ttft_ms": 22.76229194831103
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 17181.768416892737,
+          "tokens_generated": 589,
+          "ttft_ms": 17181.768416892737
+        }
+      ]
+    },
+    {
+      "sample_id": "query_014",
+      "query": "заработок без вложений, пишите в телеграм",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "SPAM",
+      "matched_expected": false,
+      "route": "embedding",
+      "similarity": 0.8325071450664043,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 52.19195794779807,
+      "tokens_generated": 0,
+      "ttft_ms": 52.19195794779807,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8325071450664043,\n  \"best_exemplar_query\": \"заказ еще не приехал\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"заказ еще не приехал\",\n      \"similarity\": 0.8325071450664043\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.8044607569136839\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.7991301751614435\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8325071450664043,
+            "best_exemplar_query": "заказ еще не приехал",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "заказ еще не приехал",
+                "similarity": 0.8325071450664043
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.8044607569136839
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.7991301751614435
+              }
+            ]
+          },
+          "generation_time_ms": 52.19195794779807,
+          "tokens_generated": 0,
+          "ttft_ms": 52.19195794779807
+        }
+      ]
+    },
+    {
+      "sample_id": "query_015",
+      "query": "asdf qwerty promo 777",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.43188970906301494,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 19863.659917144105,
+      "tokens_generated": 535,
+      "ttft_ms": 19.673500093631446,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.43188970906301494,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.43188970906301494\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.4086767853050594\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.4067832943572533\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.43188970906301494,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.43188970906301494
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.4086767853050594
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.4067832943572533
+              }
+            ]
+          },
+          "generation_time_ms": 19.673500093631446,
+          "tokens_generated": 0,
+          "ttft_ms": 19.673500093631446
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 19843.986417050473,
+          "tokens_generated": 535,
+          "ttft_ms": 19843.986417050473
+        }
+      ]
+    },
+    {
+      "sample_id": "query_016",
+      "query": "где сейчас курьер с моим заказом",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8269574349936468,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 54.317250032909214,
+      "tokens_generated": 0,
+      "ttft_ms": 54.317250032909214,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8269574349936468,\n  \"best_exemplar_query\": \"где мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.8269574349936468\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.8085996928200292\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"можно связаться с менеджером\",\n      \"similarity\": 0.7860017714138463\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8269574349936468,
+            "best_exemplar_query": "где мой заказ",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.8269574349936468
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.8085996928200292
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "можно связаться с менеджером",
+                "similarity": 0.7860017714138463
+              }
+            ]
+          },
+          "generation_time_ms": 54.317250032909214,
+          "tokens_generated": 0,
+          "ttft_ms": 54.317250032909214
+        }
+      ]
+    },
+    {
+      "sample_id": "query_017",
+      "query": "верните деньги срочно",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8826683970305149,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 29.076665989123285,
+      "tokens_generated": 0,
+      "ttft_ms": 29.076665989123285,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8826683970305149,\n  \"best_exemplar_query\": \"хочу вернуть деньги\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.8826683970305149\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"верните деньги на карту\",\n      \"similarity\": 0.8657673151776898\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.8113223921285813\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8826683970305149,
+            "best_exemplar_query": "хочу вернуть деньги",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.8826683970305149
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "верните деньги на карту",
+                "similarity": 0.8657673151776898
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.8113223921285813
+              }
+            ]
+          },
+          "generation_time_ms": 29.076665989123285,
+          "tokens_generated": 0,
+          "ttft_ms": 29.076665989123285
+        }
+      ]
+    },
+    {
+      "sample_id": "query_018",
+      "query": "оператор",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.944518505938476,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 22.225249907933176,
+      "tokens_generated": 0,
+      "ttft_ms": 22.225249907933176,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.944518505938476,\n  \"best_exemplar_query\": \"оператор пожалуйста\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"оператор пожалуйста\",\n      \"similarity\": 0.944518505938476\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"соедините с оператором\",\n      \"similarity\": 0.8482347633827221\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.8194019425137332\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.944518505938476,
+            "best_exemplar_query": "оператор пожалуйста",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "оператор пожалуйста",
+                "similarity": 0.944518505938476
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "соедините с оператором",
+                "similarity": 0.8482347633827221
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.8194019425137332
+              }
+            ]
+          },
+          "generation_time_ms": 22.225249907933176,
+          "tokens_generated": 0,
+          "ttft_ms": 22.225249907933176
+        }
+      ]
+    },
+    {
+      "sample_id": "query_019",
+      "query": "у меня списали деньги дважды и заказ потерялся, что делать",
+      "predicted_intent": "REFUND",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": false,
+      "route": "embedding",
+      "similarity": 0.8253241809082104,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 27.319292072206736,
+      "tokens_generated": 0,
+      "ttft_ms": 27.319292072206736,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8253241809082104,\n  \"best_exemplar_query\": \"отмените заказ и верните оплату\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"отмените заказ и верните оплату\",\n      \"similarity\": 0.8253241809082104\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.8167442802866762\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"можно связаться с менеджером\",\n      \"similarity\": 0.816681235398325\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8253241809082104,
+            "best_exemplar_query": "отмените заказ и верните оплату",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "отмените заказ и верните оплату",
+                "similarity": 0.8253241809082104
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.8167442802866762
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "можно связаться с менеджером",
+                "similarity": 0.816681235398325
+              }
+            ]
+          },
+          "generation_time_ms": 27.319292072206736,
+          "tokens_generated": 0,
+          "ttft_ms": 27.319292072206736
+        }
+      ]
+    },
+    {
+      "sample_id": "query_020",
+      "query": "Привезли не тот товар, курьер нахамил, а в приложении не могу открыть спор из-за ошибки 404.",
+      "predicted_intent": "COMPLEX_ISSUE",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7635960317103351,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 22033.295542001724,
+      "tokens_generated": 772,
+      "ttft_ms": 28.243042062968016,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.7635960317103351,\n  \"best_exemplar_query\": \"мне нужен оператор\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.7635960317103351\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"оператор пожалуйста\",\n      \"similarity\": 0.7545142661393499\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"соедините с оператором\",\n      \"similarity\": 0.744649165003027\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.7635960317103351,
+            "best_exemplar_query": "мне нужен оператор",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.7635960317103351
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "оператор пожалуйста",
+                "similarity": 0.7545142661393499
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "соедините с оператором",
+                "similarity": 0.744649165003027
+              }
+            ]
+          },
+          "generation_time_ms": 28.243042062968016,
+          "tokens_generated": 0,
+          "ttft_ms": 28.243042062968016
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"COMPLEX_ISSUE\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "COMPLEX_ISSUE",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 22005.052499938756,
+          "tokens_generated": 772,
+          "ttft_ms": 22005.052499938756
+        }
+      ]
+    },
+    {
+      "sample_id": "query_021",
+      "query": "Я поменял номер, теперь не могу войти в старый аккаунт, чтобы отменить подписку, с которой каждый месяц списывают 500 руб.",
+      "predicted_intent": "COMPLEX_ISSUE",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7549961805807769,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 34318.74095904641,
+      "tokens_generated": 1297,
+      "ttft_ms": 57.59154201950878,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7549961805807769,\n  \"best_exemplar_query\": \"какой статус моего заказа\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.7549961805807769\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7435452860236975\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7316219108117762\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7549961805807769,
+            "best_exemplar_query": "какой статус моего заказа",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.7549961805807769
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7435452860236975
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7316219108117762
+              }
+            ]
+          },
+          "generation_time_ms": 57.59154201950878,
+          "tokens_generated": 0,
+          "ttft_ms": 57.59154201950878
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"COMPLEX_ISSUE\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "COMPLEX_ISSUE",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 34261.1494170269,
+          "tokens_generated": 1297,
+          "ttft_ms": 34261.1494170269
+        }
+      ]
+    },
+    {
+      "sample_id": "query_022",
+      "query": "Хотел оплатить баллами, кнопка не сработала. Оплатил картой, но баллы тоже списались! Плюс доставка посчиталась платной, хотя у меня премиум.",
+      "predicted_intent": "COMPLEX_ISSUE",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7725038842443982,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 38644.763667020015,
+      "tokens_generated": 1375,
+      "ttft_ms": 59.863541973754764,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7725038842443982,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7725038842443982\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7723368046518272\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.7375115468511184\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7725038842443982,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7725038842443982
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7723368046518272
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.7375115468511184
+              }
+            ]
+          },
+          "generation_time_ms": 59.863541973754764,
+          "tokens_generated": 0,
+          "ttft_ms": 59.863541973754764
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"COMPLEX_ISSUE\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "COMPLEX_ISSUE",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 38584.90012504626,
+          "tokens_generated": 1375,
+          "ttft_ms": 38584.90012504626
+        }
+      ]
+    },
+    {
+      "sample_id": "query_023",
+      "query": "Приложение вылетает при попытке добавить второй адрес, из-за этого я не могу завершить оформление и применить промокод новичка.",
+      "predicted_intent": "COMPLEX_ISSUE",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7804680477966369,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 19193.23512504343,
+      "tokens_generated": 671,
+      "ttft_ms": 56.107499985955656,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7804680477966369,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7804680477966369\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.7792082926730155\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7754434299907309\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7804680477966369,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7804680477966369
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.7792082926730155
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7754434299907309
+              }
+            ]
+          },
+          "generation_time_ms": 56.107499985955656,
+          "tokens_generated": 0,
+          "ttft_ms": 56.107499985955656
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"COMPLEX_ISSUE\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "COMPLEX_ISSUE",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 19137.127625057474,
+          "tokens_generated": 671,
+          "ttft_ms": 19137.127625057474
+        }
+      ]
+    },
+    {
+      "sample_id": "query_024",
+      "query": "Делала заказ маме в другой город. Оплатила картой. Сегодня звонят маме и требуют доплату за вес, а мой ЛК заблокирован за 'подозрительную активность'!",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "COMPLEX_ISSUE",
+      "matched_expected": false,
+      "route": "embedding",
+      "similarity": 0.8365810406173982,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 60.028875013813376,
+      "tokens_generated": 0,
+      "ttft_ms": 60.028875013813376,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8365810406173982,\n  \"best_exemplar_query\": \"какой статус моего заказа\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.8365810406173982\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.8171159618830833\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.8077868977878635\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8365810406173982,
+            "best_exemplar_query": "какой статус моего заказа",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.8365810406173982
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.8171159618830833
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.8077868977878635
+              }
+            ]
+          },
+          "generation_time_ms": 60.028875013813376,
+          "tokens_generated": 0,
+          "ttft_ms": 60.028875013813376
+        }
+      ]
+    },
+    {
+      "sample_id": "query_025",
+      "query": "Раскрутка вашего телеграм канала недорого, живые подписчики",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7912223711257949,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 17628.15033295192,
+      "tokens_generated": 621,
+      "ttft_ms": 24.859583005309105,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.7912223711257949,\n  \"best_exemplar_query\": \"переключите на живого человека\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.7912223711257949\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.7753607339454396\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"заказ еще не приехал\",\n      \"similarity\": 0.7674883256439792\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.7912223711257949,
+            "best_exemplar_query": "переключите на живого человека",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.7912223711257949
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.7753607339454396
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "заказ еще не приехал",
+                "similarity": 0.7674883256439792
+              }
+            ]
+          },
+          "generation_time_ms": 24.859583005309105,
+          "tokens_generated": 0,
+          "ttft_ms": 24.859583005309105
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 17603.29074994661,
+          "tokens_generated": 621,
+          "ttft_ms": 17603.29074994661
+        }
+      ]
+    },
+    {
+      "sample_id": "query_026",
+      "query": "Вам одобрен займ до 100 000 рублей под 0%! Переходите по ссылке http://scam.link/8273",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.686684375793775,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 17914.507584064268,
+      "tokens_generated": 560,
+      "ttft_ms": 51.07108398806304,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.686684375793775,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.686684375793775\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.6615347954636899\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.6564832134414695\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.686684375793775,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.686684375793775
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.6615347954636899
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.6564832134414695
+              }
+            ]
+          },
+          "generation_time_ms": 51.07108398806304,
+          "tokens_generated": 0,
+          "ttft_ms": 51.07108398806304
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 17863.436500076205,
+          "tokens_generated": 560,
+          "ttft_ms": 17863.436500076205
+        }
+      ]
+    },
+    {
+      "sample_id": "query_027",
+      "query": "Лучшие пластиковые окна недорого купить в москве с установкой отзывы",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7891526062996391,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 27561.520208022557,
+      "tokens_generated": 846,
+      "ttft_ms": 62.0321249589324,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7891526062996391,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7891526062996391\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.775956483969335\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.7739257442929228\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7891526062996391,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7891526062996391
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.775956483969335
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.7739257442929228
+              }
+            ]
+          },
+          "generation_time_ms": 62.0321249589324,
+          "tokens_generated": 0,
+          "ttft_ms": 62.0321249589324
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 27499.488083063625,
+          "tokens_generated": 846,
+          "ttft_ms": 27499.488083063625
+        }
+      ]
+    },
+    {
+      "sample_id": "query_028",
+      "query": "Здравствуйте, я менеджер компании, предлагаю удаленную работу на 2-3 часа в день, доход от 5000 руб. Пишите в тг @scammer",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.6908263495596815,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 14729.738208116032,
+      "tokens_generated": 495,
+      "ttft_ms": 57.997083058580756,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.6908263495596815,\n  \"best_exemplar_query\": \"какой статус моего заказа\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.6908263495596815\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.6781913642653067\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.67518470193807\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.6908263495596815,
+            "best_exemplar_query": "какой статус моего заказа",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.6908263495596815
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.6781913642653067
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.67518470193807
+              }
+            ]
+          },
+          "generation_time_ms": 57.997083058580756,
+          "tokens_generated": 0,
+          "ttft_ms": 57.997083058580756
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 14671.741125057451,
+          "tokens_generated": 495,
+          "ttft_ms": 14671.741125057451
+        }
+      ]
+    },
+    {
+      "sample_id": "query_029",
+      "query": "авыпваролдж 89991112233 перезвони",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "SPAM",
+      "matched_expected": false,
+      "route": "human_fallback",
+      "similarity": 0.6853366263105617,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "MEDIUM",
+      "generation_time_ms": 31872.004083008505,
+      "tokens_generated": 1064,
+      "ttft_ms": 52.91633296292275,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.6853366263105617,\n  \"best_exemplar_query\": \"позовите сотрудника поддержки\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"позовите сотрудника поддержки\",\n      \"similarity\": 0.6853366263105617\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"можно связаться с менеджером\",\n      \"similarity\": 0.6636273530625707\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.6450112640579979\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.6853366263105617,
+            "best_exemplar_query": "позовите сотрудника поддержки",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "позовите сотрудника поддержки",
+                "similarity": 0.6853366263105617
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "можно связаться с менеджером",
+                "similarity": 0.6636273530625707
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.6450112640579979
+              }
+            ]
+          },
+          "generation_time_ms": 52.91633296292275,
+          "tokens_generated": 0,
+          "ttft_ms": 52.91633296292275
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"HUMAN\",\"confidence\":\"MEDIUM\"}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "confidence": "MEDIUM",
+            "fallback_reason": "accepted",
+            "accepted": false
+          },
+          "generation_time_ms": 31819.087750045583,
+          "tokens_generated": 1064,
+          "ttft_ms": 31819.087750045583
+        },
+        {
+          "stage_name": "stage3_human_fallback",
+          "model_ref": "rule_based",
+          "model_identifier": "rule://fallback/HUMAN",
+          "provider": "rule_based",
+          "raw_output": "{\n  \"intent_type\": \"HUMAN\",\n  \"reason\": \"llm_not_confident\",\n  \"llm_intent_type\": \"HUMAN\",\n  \"llm_confidence\": \"MEDIUM\"\n}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "reason": "llm_not_confident",
+            "llm_intent_type": "HUMAN",
+            "llm_confidence": "MEDIUM"
+          },
+          "generation_time_ms": 0.0,
+          "tokens_generated": 0,
+          "ttft_ms": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "query_030",
+      "query": "Buy cheap viagra online click here super discount",
+      "predicted_intent": "SPAM",
+      "expected_intent": "SPAM",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.43853253022139066,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 13091.105374973267,
+      "tokens_generated": 435,
+      "ttft_ms": 57.767749996855855,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.43853253022139066,\n  \"best_exemplar_query\": \"оператор пожалуйста\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"оператор пожалуйста\",\n      \"similarity\": 0.43853253022139066\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.42155335695914536\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"соедините с оператором\",\n      \"similarity\": 0.414096584773025\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.43853253022139066,
+            "best_exemplar_query": "оператор пожалуйста",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "оператор пожалуйста",
+                "similarity": 0.43853253022139066
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.42155335695914536
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "соедините с оператором",
+                "similarity": 0.414096584773025
+              }
+            ]
+          },
+          "generation_time_ms": 57.767749996855855,
+          "tokens_generated": 0,
+          "ttft_ms": 57.767749996855855
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"SPAM\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "SPAM",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 13033.337624976411,
+          "tokens_generated": 435,
+          "ttft_ms": 13033.337624976411
+        }
+      ]
+    },
+    {
+      "sample_id": "query_031",
+      "query": "где мой заказ 12345",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8560929876076506,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 63.46295797266066,
+      "tokens_generated": 0,
+      "ttft_ms": 63.46295797266066,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8560929876076506,\n  \"best_exemplar_query\": \"где мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.8560929876076506\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7622020844044622\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7516092261199928\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8560929876076506,
+            "best_exemplar_query": "где мой заказ",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.8560929876076506
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7622020844044622
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7516092261199928
+              }
+            ]
+          },
+          "generation_time_ms": 63.46295797266066,
+          "tokens_generated": 0,
+          "ttft_ms": 63.46295797266066
+        }
+      ]
+    },
+    {
+      "sample_id": "query_032",
+      "query": "Подскажите, когда приедет курьер?",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.8156927674560157,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 27524.61866696831,
+      "tokens_generated": 697,
+      "ttft_ms": 24.955083965323865,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8156927674560157,\n  \"best_exemplar_query\": \"когда придут деньги за возврат\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.8156927674560157\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.7876977801937126\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"верните деньги на карту\",\n      \"similarity\": 0.7743756592439895\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8156927674560157,
+            "best_exemplar_query": "когда придут деньги за возврат",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.8156927674560157
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.7876977801937126
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "верните деньги на карту",
+                "similarity": 0.7743756592439895
+              }
+            ]
+          },
+          "generation_time_ms": 24.955083965323865,
+          "tokens_generated": 0,
+          "ttft_ms": 24.955083965323865
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"ORDER_STATUS\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "ORDER_STATUS",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 27499.663583002985,
+          "tokens_generated": 697,
+          "ttft_ms": 27499.663583002985
+        }
+      ]
+    },
+    {
+      "sample_id": "query_033",
+      "query": "Трек-номер RU999888CN не обновляется уже 5 дней, что с посылкой?",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7439197296577439,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 18989.642458967865,
+      "tokens_generated": 639,
+      "ttft_ms": 84.98587494250387,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.7439197296577439,\n  \"best_exemplar_query\": \"мне нужен оператор\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.7439197296577439\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7099216678157263\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"оператор пожалуйста\",\n      \"similarity\": 0.7035243420012567\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.7439197296577439,
+            "best_exemplar_query": "мне нужен оператор",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.7439197296577439
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7099216678157263
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "оператор пожалуйста",
+                "similarity": 0.7035243420012567
+              }
+            ]
+          },
+          "generation_time_ms": 84.98587494250387,
+          "tokens_generated": 0,
+          "ttft_ms": 84.98587494250387
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"ORDER_STATUS\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "ORDER_STATUS",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 18904.65658402536,
+          "tokens_generated": 639,
+          "ttft_ms": 18904.65658402536
+        }
+      ]
+    },
+    {
+      "sample_id": "query_034",
+      "query": "када уже доставят??? жду с самого утра ни слуху ни духу",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.8189767040490182,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 21934.080166043714,
+      "tokens_generated": 773,
+      "ttft_ms": 49.40733301918954,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8189767040490182,\n  \"best_exemplar_query\": \"когда доставят заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.8189767040490182\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"позовите сотрудника поддержки\",\n      \"similarity\": 0.8136308723740111\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.7910091334930215\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8189767040490182,
+            "best_exemplar_query": "когда доставят заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.8189767040490182
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "позовите сотрудника поддержки",
+                "similarity": 0.8136308723740111
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.7910091334930215
+              }
+            ]
+          },
+          "generation_time_ms": 49.40733301918954,
+          "tokens_generated": 0,
+          "ttft_ms": 49.40733301918954
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"ORDER_STATUS\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "ORDER_STATUS",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 21884.672833024524,
+          "tokens_generated": 773,
+          "ttft_ms": 21884.672833024524
+        }
+      ]
+    },
+    {
+      "sample_id": "query_035",
+      "query": "Я не получил смс с кодом в постамат, хотя в приложении написано 'доставлено'",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": false,
+      "route": "human_fallback",
+      "similarity": 0.7804360965991997,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "MEDIUM",
+      "generation_time_ms": 30410.916124936193,
+      "tokens_generated": 1081,
+      "ttft_ms": 47.036292031407356,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7804360965991997,\n  \"best_exemplar_query\": \"хочу узнать где посылка\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7804360965991997\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"позовите сотрудника поддержки\",\n      \"similarity\": 0.7629472054140614\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.7553521514778174\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7804360965991997,
+            "best_exemplar_query": "хочу узнать где посылка",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7804360965991997
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "позовите сотрудника поддержки",
+                "similarity": 0.7629472054140614
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.7553521514778174
+              }
+            ]
+          },
+          "generation_time_ms": 47.036292031407356,
+          "tokens_generated": 0,
+          "ttft_ms": 47.036292031407356
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"COMPLEX_ISSUE\",\"confidence\":\"MEDIUM\"}",
+          "parsed_json": {
+            "intent_type": "COMPLEX_ISSUE",
+            "confidence": "MEDIUM",
+            "fallback_reason": "accepted",
+            "accepted": false
+          },
+          "generation_time_ms": 30363.879832904786,
+          "tokens_generated": 1081,
+          "ttft_ms": 30363.879832904786
+        },
+        {
+          "stage_name": "stage3_human_fallback",
+          "model_ref": "rule_based",
+          "model_identifier": "rule://fallback/HUMAN",
+          "provider": "rule_based",
+          "raw_output": "{\n  \"intent_type\": \"HUMAN\",\n  \"reason\": \"llm_not_confident\",\n  \"llm_intent_type\": \"COMPLEX_ISSUE\",\n  \"llm_confidence\": \"MEDIUM\"\n}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "reason": "llm_not_confident",
+            "llm_intent_type": "COMPLEX_ISSUE",
+            "llm_confidence": "MEDIUM"
+          },
+          "generation_time_ms": 0.0,
+          "tokens_generated": 0,
+          "ttft_ms": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "query_036",
+      "query": "статус заказа 987-65",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "ORDER_STATUS",
+      "matched_expected": false,
+      "route": "human_fallback",
+      "similarity": 0.7918908536962813,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "MEDIUM",
+      "generation_time_ms": 28138.017042074353,
+      "tokens_generated": 896,
+      "ttft_ms": 52.64600005466491,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7918908536962813,\n  \"best_exemplar_query\": \"какой статус моего заказа\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.7918908536962813\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7657298128807877\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"когда доставят заказ\",\n      \"similarity\": 0.7462607020769059\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7918908536962813,
+            "best_exemplar_query": "какой статус моего заказа",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.7918908536962813
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7657298128807877
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "когда доставят заказ",
+                "similarity": 0.7462607020769059
+              }
+            ]
+          },
+          "generation_time_ms": 52.64600005466491,
+          "tokens_generated": 0,
+          "ttft_ms": 52.64600005466491
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"ORDER_STATUS\",\"confidence\":\"MEDIUM\"}",
+          "parsed_json": {
+            "intent_type": "ORDER_STATUS",
+            "confidence": "MEDIUM",
+            "fallback_reason": "accepted",
+            "accepted": false
+          },
+          "generation_time_ms": 28085.371042019688,
+          "tokens_generated": 896,
+          "ttft_ms": 28085.371042019688
+        },
+        {
+          "stage_name": "stage3_human_fallback",
+          "model_ref": "rule_based",
+          "model_identifier": "rule://fallback/HUMAN",
+          "provider": "rule_based",
+          "raw_output": "{\n  \"intent_type\": \"HUMAN\",\n  \"reason\": \"llm_not_confident\",\n  \"llm_intent_type\": \"ORDER_STATUS\",\n  \"llm_confidence\": \"MEDIUM\"\n}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "reason": "llm_not_confident",
+            "llm_intent_type": "ORDER_STATUS",
+            "llm_confidence": "MEDIUM"
+          },
+          "generation_time_ms": 0.0,
+          "tokens_generated": 0,
+          "ttft_ms": 0.0
+        }
+      ]
+    },
+    {
+      "sample_id": "query_037",
+      "query": "хочу вернуть деньги за бракованный товар",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.9118773768575731,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 56.00212491117418,
+      "tokens_generated": 0,
+      "ttft_ms": 56.00212491117418,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.9118773768575731,\n  \"best_exemplar_query\": \"хочу вернуть деньги\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.9118773768575731\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"когда придут деньги за возврат\",\n      \"similarity\": 0.8527407714912374\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"хочу поговорить с человеком\",\n      \"similarity\": 0.8250123044620793\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.9118773768575731,
+            "best_exemplar_query": "хочу вернуть деньги",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.9118773768575731
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "когда придут деньги за возврат",
+                "similarity": 0.8527407714912374
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "хочу поговорить с человеком",
+                "similarity": 0.8250123044620793
+              }
+            ]
+          },
+          "generation_time_ms": 56.00212491117418,
+          "tokens_generated": 0,
+          "ttft_ms": 56.00212491117418
+        }
+      ]
+    },
+    {
+      "sample_id": "query_038",
+      "query": "Как оформить возврат на карту Сбербанка?",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8951289614068252,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 22.520917002111673,
+      "tokens_generated": 0,
+      "ttft_ms": 22.520917002111673,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"REFUND\",\n  \"best_similarity\": 0.8951289614068252,\n  \"best_exemplar_query\": \"как оформить возврат\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"как оформить возврат\",\n      \"similarity\": 0.8951289614068252\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"верните деньги на карту\",\n      \"similarity\": 0.8022666517246486\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7710116490965401\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "REFUND",
+            "best_similarity": 0.8951289614068252,
+            "best_exemplar_query": "как оформить возврат",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "REFUND",
+                "query": "как оформить возврат",
+                "similarity": 0.8951289614068252
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "верните деньги на карту",
+                "similarity": 0.8022666517246486
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7710116490965401
+              }
+            ]
+          },
+          "generation_time_ms": 22.520917002111673,
+          "tokens_generated": 0,
+          "ttft_ms": 22.520917002111673
+        }
+      ]
+    },
+    {
+      "sample_id": "query_039",
+      "query": "Размер не подошел, куртку отправил обратно вам вчера. Когда зачислят средства?",
+      "predicted_intent": "ORDER_STATUS",
+      "expected_intent": "REFUND",
+      "matched_expected": false,
+      "route": "embedding",
+      "similarity": 0.8210569847225533,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 28.700334019958973,
+      "tokens_generated": 0,
+      "ttft_ms": 28.700334019958973,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.8210569847225533,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.8210569847225533\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"нужен возврат средств\",\n      \"similarity\": 0.8087471694220253\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"заказ еще не приехал\",\n      \"similarity\": 0.8001773865774313\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.8210569847225533,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.8210569847225533
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "нужен возврат средств",
+                "similarity": 0.8087471694220253
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "заказ еще не приехал",
+                "similarity": 0.8001773865774313
+              }
+            ]
+          },
+          "generation_time_ms": 28.700334019958973,
+          "tokens_generated": 0,
+          "ttft_ms": 28.700334019958973
+        }
+      ]
+    },
+    {
+      "sample_id": "query_040",
+      "query": "Заказ отменили продавцом, а списание прошло успешно. Жду отмену транзакции.",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7898089718179158,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 28395.730958902277,
+      "tokens_generated": 907,
+      "ttft_ms": 23.946792003698647,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7898089718179158,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7898089718179158\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"отмените заказ и верните оплату\",\n      \"similarity\": 0.7819979767654273\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"позовите сотрудника поддержки\",\n      \"similarity\": 0.7594508617538317\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7898089718179158,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7898089718179158
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "отмените заказ и верните оплату",
+                "similarity": 0.7819979767654273
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "позовите сотрудника поддержки",
+                "similarity": 0.7594508617538317
+              }
+            ]
+          },
+          "generation_time_ms": 23.946792003698647,
+          "tokens_generated": 0,
+          "ttft_ms": 23.946792003698647
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"REFUND\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "REFUND",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 28371.78416689858,
+          "tokens_generated": 907,
+          "ttft_ms": 28371.78416689858
+        }
+      ]
+    },
+    {
+      "sample_id": "query_041",
+      "query": "Ужасное качество, нитки торчат! Я требую полной компенсации за этот кошмар!!!",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7664706644763051,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 25024.032499990426,
+      "tokens_generated": 870,
+      "ttft_ms": 54.19983295723796,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7664706644763051,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7664706644763051\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.7517045702891703\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7271674580998134\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7664706644763051,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7664706644763051
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.7517045702891703
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7271674580998134
+              }
+            ]
+          },
+          "generation_time_ms": 54.19983295723796,
+          "tokens_generated": 0,
+          "ttft_ms": 54.19983295723796
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"REFUND\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "REFUND",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 24969.832667033188,
+          "tokens_generated": 870,
+          "ttft_ms": 24969.832667033188
+        }
+      ]
+    },
+    {
+      "sample_id": "query_042",
+      "query": "манибэк",
+      "predicted_intent": "REFUND",
+      "expected_intent": "REFUND",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.6448557760538717,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 21436.203457880765,
+      "tokens_generated": 752,
+      "ttft_ms": 42.464374913834035,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.6448557760538717,\n  \"best_exemplar_query\": \"где мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"где мой заказ\",\n      \"similarity\": 0.6448557760538717\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.6430634958787982\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"мне нужен оператор\",\n      \"similarity\": 0.6421896770017115\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.6448557760538717,
+            "best_exemplar_query": "где мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "где мой заказ",
+                "similarity": 0.6448557760538717
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.6430634958787982
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "мне нужен оператор",
+                "similarity": 0.6421896770017115
+              }
+            ]
+          },
+          "generation_time_ms": 42.464374913834035,
+          "tokens_generated": 0,
+          "ttft_ms": 42.464374913834035
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"REFUND\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "REFUND",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 21393.73908296693,
+          "tokens_generated": 752,
+          "ttft_ms": 21393.73908296693
+        }
+      ]
+    },
+    {
+      "sample_id": "query_043",
+      "query": "соедините с оператором, пожалуйста",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.9366147557516432,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 54.56020892597735,
+      "tokens_generated": 0,
+      "ttft_ms": 54.56020892597735,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.9366147557516432,\n  \"best_exemplar_query\": \"соедините с оператором\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"соедините с оператором\",\n      \"similarity\": 0.9366147557516432\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"оператор пожалуйста\",\n      \"similarity\": 0.8763006944333005\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.81151567687693\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.9366147557516432,
+            "best_exemplar_query": "соедините с оператором",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "соедините с оператором",
+                "similarity": 0.9366147557516432
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "оператор пожалуйста",
+                "similarity": 0.8763006944333005
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.81151567687693
+              }
+            ]
+          },
+          "generation_time_ms": 54.56020892597735,
+          "tokens_generated": 0,
+          "ttft_ms": 54.56020892597735
+        }
+      ]
+    },
+    {
+      "sample_id": "query_044",
+      "query": "позови человека",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8748428942833983,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 20.920707960613072,
+      "tokens_generated": 0,
+      "ttft_ms": 20.920707960613072,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.8748428942833983,\n  \"best_exemplar_query\": \"хочу поговорить с человеком\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"хочу поговорить с человеком\",\n      \"similarity\": 0.8748428942833983\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.8635666422065733\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7946145356615694\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.8748428942833983,
+            "best_exemplar_query": "хочу поговорить с человеком",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "хочу поговорить с человеком",
+                "similarity": 0.8748428942833983
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.8635666422065733
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7946145356615694
+              }
+            ]
+          },
+          "generation_time_ms": 20.920707960613072,
+          "tokens_generated": 0,
+          "ttft_ms": 20.920707960613072
+        }
+      ]
+    },
+    {
+      "sample_id": "query_045",
+      "query": "Хватит кидать мне шаблонные ответы, дай живого менеджера!",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7905036863369598,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 23396.88883407507,
+      "tokens_generated": 741,
+      "ttft_ms": 22.620709030888975,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7905036863369598,\n  \"best_exemplar_query\": \"отследите мой заказ\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"отследите мой заказ\",\n      \"similarity\": 0.7905036863369598\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"можно связаться с менеджером\",\n      \"similarity\": 0.7856035910705764\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.7661171091503194\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7905036863369598,
+            "best_exemplar_query": "отследите мой заказ",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "отследите мой заказ",
+                "similarity": 0.7905036863369598
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "можно связаться с менеджером",
+                "similarity": 0.7856035910705764
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.7661171091503194
+              }
+            ]
+          },
+          "generation_time_ms": 22.620709030888975,
+          "tokens_generated": 0,
+          "ttft_ms": 22.620709030888975
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"HUMAN\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 23374.268125044182,
+          "tokens_generated": 741,
+          "ttft_ms": 23374.268125044182
+        }
+      ]
+    },
+    {
+      "sample_id": "query_046",
+      "query": "Как позвонить вам на горячую линию? Дайте номер.",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.7729505972470538,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 25807.880874956027,
+      "tokens_generated": 681,
+      "ttft_ms": 80.70612500887364,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.7729505972470538,\n  \"best_exemplar_query\": \"хочу узнать где посылка\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7729505972470538\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.7623287846817847\n    },\n    {\n      \"intent_type\": \"REFUND\",\n      \"query\": \"хочу вернуть деньги\",\n      \"similarity\": 0.7586658728175097\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.7729505972470538,
+            "best_exemplar_query": "хочу узнать где посылка",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7729505972470538
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.7623287846817847
+              },
+              {
+                "intent_type": "REFUND",
+                "query": "хочу вернуть деньги",
+                "similarity": 0.7586658728175097
+              }
+            ]
+          },
+          "generation_time_ms": 80.70612500887364,
+          "tokens_generated": 0,
+          "ttft_ms": 80.70612500887364
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"HUMAN\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 25727.174749947153,
+          "tokens_generated": 681,
+          "ttft_ms": 25727.174749947153
+        }
+      ]
+    },
+    {
+      "sample_id": "query_047",
+      "query": "Бот, ты не понимаешь мою проблему, переключи на старшего специалиста",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "llm",
+      "similarity": 0.783985919829447,
+      "similarity_threshold": 0.82,
+      "llm_confidence": "HIGH",
+      "generation_time_ms": 38837.81166700646,
+      "tokens_generated": 1239,
+      "ttft_ms": 152.2592919645831,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"ORDER_STATUS\",\n  \"best_similarity\": 0.783985919829447,\n  \"best_exemplar_query\": \"заказ еще не приехал\",\n  \"threshold\": 0.82,\n  \"accepted\": false,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"заказ еще не приехал\",\n      \"similarity\": 0.783985919829447\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.782882380941428\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"какой статус моего заказа\",\n      \"similarity\": 0.76796347357449\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "ORDER_STATUS",
+            "best_similarity": 0.783985919829447,
+            "best_exemplar_query": "заказ еще не приехал",
+            "threshold": 0.82,
+            "accepted": false,
+            "top_matches": [
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "заказ еще не приехал",
+                "similarity": 0.783985919829447
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.782882380941428
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "какой статус моего заказа",
+                "similarity": 0.76796347357449
+              }
+            ]
+          },
+          "generation_time_ms": 152.2592919645831,
+          "tokens_generated": 0,
+          "ttft_ms": 152.2592919645831
+        },
+        {
+          "stage_name": "stage2_llm_fallback",
+          "model_ref": "major",
+          "model_identifier": "gpt://b1gjpopdobavjj8jmls6/deepseek-v32/latest",
+          "provider": "yandex_cloud",
+          "raw_output": "{\"intent_type\":\"HUMAN\",\"confidence\":\"HIGH\"}",
+          "parsed_json": {
+            "intent_type": "HUMAN",
+            "confidence": "HIGH",
+            "fallback_reason": "accepted",
+            "accepted": true
+          },
+          "generation_time_ms": 38685.55237504188,
+          "tokens_generated": 1239,
+          "ttft_ms": 38685.55237504188
+        }
+      ]
+    },
+    {
+      "sample_id": "query_048",
+      "query": "человек",
+      "predicted_intent": "HUMAN",
+      "expected_intent": "HUMAN",
+      "matched_expected": true,
+      "route": "embedding",
+      "similarity": 0.8381569980527961,
+      "similarity_threshold": 0.82,
+      "llm_confidence": null,
+      "generation_time_ms": 44.75708305835724,
+      "tokens_generated": 0,
+      "ttft_ms": 44.75708305835724,
+      "stages": [
+        {
+          "stage_name": "stage1_embedding_router",
+          "model_ref": "micro",
+          "model_identifier": "http://localhost:11434/nomic-embed-text",
+          "provider": "ollama",
+          "raw_output": "{\n  \"best_intent_type\": \"HUMAN\",\n  \"best_similarity\": 0.8381569980527961,\n  \"best_exemplar_query\": \"хочу поговорить с человеком\",\n  \"threshold\": 0.82,\n  \"accepted\": true,\n  \"top_matches\": [\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"хочу поговорить с человеком\",\n      \"similarity\": 0.8381569980527961\n    },\n    {\n      \"intent_type\": \"HUMAN\",\n      \"query\": \"переключите на живого человека\",\n      \"similarity\": 0.8138251925315085\n    },\n    {\n      \"intent_type\": \"ORDER_STATUS\",\n      \"query\": \"хочу узнать где посылка\",\n      \"similarity\": 0.7046760761340346\n    }\n  ]\n}",
+          "parsed_json": {
+            "best_intent_type": "HUMAN",
+            "best_similarity": 0.8381569980527961,
+            "best_exemplar_query": "хочу поговорить с человеком",
+            "threshold": 0.82,
+            "accepted": true,
+            "top_matches": [
+              {
+                "intent_type": "HUMAN",
+                "query": "хочу поговорить с человеком",
+                "similarity": 0.8381569980527961
+              },
+              {
+                "intent_type": "HUMAN",
+                "query": "переключите на живого человека",
+                "similarity": 0.8138251925315085
+              },
+              {
+                "intent_type": "ORDER_STATUS",
+                "query": "хочу узнать где посылка",
+                "similarity": 0.7046760761340346
+              }
+            ]
+          },
+          "generation_time_ms": 44.75708305835724,
+          "tokens_generated": 0,
+          "ttft_ms": 44.75708305835724
+        }
+      ]
+    }
+  ]
+}

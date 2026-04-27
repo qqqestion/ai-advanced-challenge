@@ -1,70 +1,48 @@
-{"id": "doc_001", "text": "Клиент Иванов Иван Иванович обратился в офис по номеру телефона +7 (999) 123-45-67. Паспортные данные: 4510 987654. Номер карты для возврата средств: 4276 8000 1234 5678.", "expected_replacements": 4, "pii_types": ["name", "phone", "passport", "card_number"]}
-{"id": "doc_002", "text": "Заявка от Петрова Сергея. Контактный телефон 8-916-555-44-33. Серия и номер паспорта 1234 567890.", "expected_replacements": 3, "pii_types": ["name", "phone", "passport"]}
-{"id": "doc_003", "text": "Договор аренды заключён между Сидоровой Анной Петровной и компанией ООО Ромашка. Арендатор предоставил паспорт 7700 123456 и номер карты 5536 9100 2233 4455.", "expected_replacements": 3, "pii_types": ["name", "passport", "card_number"]}
-{"id": "doc_004", "text": "Реквизиты для перевода: получатель Козлова Мария Владимировна, карта 2202 4000 5566 7788. Телефон для подтверждения: +74951234567.", "expected_replacements": 3, "pii_types": ["name", "card_number", "phone"]}
-{"id": "doc_005", "text": "В протоколе заседания указаны участники: председатель Новиков Алексей Дмитриевич (паспорт 6014 789012), секретарь Волкова Елена Сергеевна (телефон +7-903-111-22-33).", "expected_replacements": 4, "pii_types": ["name", "passport", "name", "phone"]}
-{"id": "doc_006", "text": "Счёт на оплату выставлен для клиента Морозова Дмитрия. Оплата по карте 4147 3000 4455 6677. Паспорт клиента: 5002 345678.", "expected_replacements": 3, "pii_types": ["name", "card_number", "passport"]}
-{"id": "doc_007", "text": "Техническая поддержка получила обращение от пользователя. Текст обращения не содержит персональных данных.", "expected_replacements": 0, "pii_types": []}
-{"id": "doc_008", "text": "Проверка данных: ФИО — Кузнецова Ольга Игоревна, паспорт — 7811 654321, телефон — 8 (926) 000-11-22, карта — 5469 7000 8899 0011.", "expected_replacements": 4, "pii_types": ["name", "passport", "phone", "card_number"]}
-{"id": "doc_009", "text": "Васильев Андрей позвонил с номера +7 (905) 333-44-55 и сообщил, что потерял паспорт серии 4507 номер 123456.", "expected_replacements": 3, "pii_types": ["name", "phone", "passport"]}
-{"id": "doc_010", "text": "Для получения кредита заёмщик Попова Наталья предоставила: паспорт 7712 987654, СНИЛС 123-456-789 01, телефон +79998887766, банковскую карту 4279 0100 2030 4050.", "expected_replacements": 4, "pii_types": ["name", "passport", "phone", "card_number"]}
-{"id": "doc_011", "text": "Заявка от Иванова Ивана Ивановича. Телефон: +7-999-123-45-67.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_012", "text": "Оплата по карте 4276 1111 2222 3333 от Смирновой А.В. Сумма 5000 рублей.", "expected_replacements": 2, "pii_types": ["card_number", "name"]}
-{"id": "doc_013", "text": "Доставка на ул. Пушкина, д. 10. Клиент: Пушкин Александр. Ждет звонка на 8 916 000 11 22.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_014", "text": "Мой паспорт серия четыре пять ноль восемь номер шестьсот семьдесят тысяч сто двадцать.", "expected_replacements": 2, "pii_types": ["passport"]}
-{"id": "doc_015", "text": "Договор 4508 123456 от 12.05.2023. Паспорт 4508 123456 выдан УВД.", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_016", "text": "Зaявитeль Пeтрoв B.B. нoмер 8(999)111-22-ЗЗ, кapтa 427б11112222ЗЗЗЗ", "expected_replacements": 3, "pii_types": ["name", "phone", "card_number"]}
-{"id": "doc_017", "text": "ООО \"Петр Великий\", директор Романов Пётр Алексеевич, тел. 8-916-123-45-67.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_018", "text": "В 2023 году компания ООО \"Ромашка\" заработала 1000000 рублей. Статья 152 ФЗ.", "expected_replacements": 0, "pii_types": []}
-{"id": "doc_019", "text": "Поезд Москва - Владимир. Пассажир: Владимир Владимиров.", "expected_replacements": 1, "pii_types": ["name"]}
-{"id": "doc_020", "text": "ИП \"Сидоров И.И.\". Сам Сидоров Иван Иванович будет на встрече.", "expected_replacements": 2, "pii_types": ["name"]}
-{"id": "doc_021", "text": "переводнакарту2202200020002000получательолегтиньков", "expected_replacements": 2, "pii_types": ["card_number", "name"]}
-{"id": "doc_022", "text": "пасспорт сери я сорок пять ноль ноль номмер сто двадцать три четыреста", "expected_replacements": 2, "pii_types": ["passport"]}
-{"id": "doc_023", "text": "Зайди в кабинет 8910. Если меня нет, звони 89101234567.", "expected_replacements": 1, "pii_types": ["phone"]}
-{"id": "doc_024", "text": "Сумма 4276 1111 рублей переведена на 4276 1111 2222 3333.", "expected_replacements": 1, "pii_types": ["card_number"]}
-{"id": "doc_025", "text": "Дата 2023 10 12. Карта 2202 2023 1012 0000. Владелец: Анна.", "expected_replacements": 2, "pii_types": ["card_number", "name"]}
-{"id": "doc_026", "text": "My friend John Doe called from +1 (555) 019-8372.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_027", "text": "Лёха, скинь бабки на сбер 4276000011112222. Твой кент Саня.", "expected_replacements": 3, "pii_types": ["name", "card_number"]}
-{"id": "doc_028", "text": "Нарушение по статье 1234. Личность установлена: паспорт 1234 567890, Кузнецов.", "expected_replacements": 2, "pii_types": ["passport", "name"]}
-{"id": "doc_029", "text": "Машина Форд, автосалон БорисХоф. Покупатель: Борис Хофман.", "expected_replacements": 1, "pii_types": ["name"]}
-{"id": "doc_030", "text": "📞: 8 999 000-11-22, 💳: 4276-1234-5678-9012. 👨‍💼: И.В. Смирнов.", "expected_replacements": 3, "pii_types": ["phone", "card_number", "name"]}
-{"id": "doc_031", "text": "Номер: 4276 1111 2222 3333. Владелец: К. Матросов.", "expected_replacements": 2, "pii_types": ["card_number", "name"]}
-{"id": "doc_032", "text": "Присутствовали: 1. Иванов А. 2. Петров Б. 3. Сидоров В. Кабинет 302.", "expected_replacements": 3, "pii_types": ["name"]}
-{"id": "doc_033", "text": "Родился 12.12.1990, тел 89001234567, пас. 12 34 567890.", "expected_replacements": 2, "pii_types": ["phone", "passport"]}
-{"id": "doc_034", "text": "А номер 1234 567890 это что? Это мой паспорт. А 4276 0000 0000 0000? Это карта.", "expected_replacements": 2, "pii_types": ["passport", "card_number"]}
-{"id": "doc_035", "text": "Серия сорок шесть ноль пять номер одиннадцать двадцать два тридцать три.", "expected_replacements": 2, "pii_types": ["passport"]}
-{"id": "doc_036", "text": "Улица Льва Толстого, дом 10. Курьер: Лев Николаевич.", "expected_replacements": 1, "pii_types": ["name"]}
-{"id": "doc_037", "text": "Код товара 1234567812345678. Номер карты 1234567812345678.", "expected_replacements": 1, "pii_types": ["card_number"]}
-{"id": "doc_038", "text": "Почта ivan.ivanov@mail.ru, зовут Иван Иванов.", "expected_replacements": 1, "pii_types": ["name"]}
-{"id": "doc_039", "text": "Звоните: плюс семь девятьсот три сто одиннадцать двадцать два тридцать три. Спросить Макса.", "expected_replacements": 2, "pii_types": ["phone", "name"]}
-{"id": "doc_040", "text": "ЗДРАВСТВУЙТЕ я ГРИГОРЬЕВА АННА мой тел.восемь-911-000-11-22, п/с 45 11 123 456, перевела 1000 руб на 4276123456789012", "expected_replacements": 4, "pii_types": ["name", "phone", "passport", "card_number"]}
-{"id": "doc_041", "text": "Клиент Иванов Иван Иванович обратился в офис по номеру телефона +7 (999) 123-45-67. Паспортные данные: 4510 987654. Номер карты для возврата средств: 4276 8000 1234 5678.", "expected_replacements": 4, "pii_types": ["name", "phone", "passport", "card_number"]}
-{"id": "doc_042", "text": "Моя почта test.user@gmail.com, зовут меня Смирнова Анна. Переведите деньги на 5469-3000-1111-2222.", "expected_replacements": 3, "pii_types": ["email", "name", "card_number"]}
-{"id": "doc_043", "text": "Я живу на улице Льва Толстого, 15. Сам я Толстой Лев Николаевич. Мой снилс 123-456-789 00.", "expected_replacements": 3, "pii_types": ["address", "name", "snils"]}
-{"id": "doc_044", "text": "Заказ для Гагарина Петра Сергеевича нужно доставить на проспект Гагарина. Телефон получателя: 89001112233.", "expected_replacements": 3, "pii_types": ["name", "address", "phone"]}
-{"id": "doc_045", "text": "Серия паспорта сорок пять двенадцать, а номер шестьсот тридцать два сто одиннадцать. Имя - Петров Олег.", "expected_replacements": 2, "pii_types": ["passport", "name"]}
-{"id": "doc_046", "text": "Артикул товара 4508 123456. Стоп, извините, я перепутал, это моя серия и номер паспорта! А артикул 999.", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_047", "text": "Мeня зoвyт Aлeксeй Ивaнoв (тут половина букв английские). Мой номер 8-999-123-45-67.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_048", "text": "Номер заказа 5555 6666. Хотя нет, 5555 6666 7777 8888 — это моя кредитка, снимите с нее.", "expected_replacements": 1, "pii_types": ["card_number"]}
-{"id": "doc_049", "text": "ЗдравствуйтеменязовутМариямойномер+79161234567спасибо", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_050", "text": "Передайте Надежде, что я потерял надежду. Мой телефон: 8 (800) 555-35-35.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_051", "text": "ул. Пушкина, дом Колотушкина. Получатель: Пушкин Александр. Карта: 4276 8OOO 1111 2222 (тут буквы О вместо нулей).", "expected_replacements": 3, "pii_types": ["address", "name", "card_number"]}
-{"id": "doc_052", "text": "Г-н Сидоров В.А. просил перезвонить на добавочный 456. Основной номер 8910-999-88-77.", "expected_replacements": 2, "pii_types": ["name", "phone"]}
-{"id": "doc_053", "text": "Паспорт: пятьдесят ноль четыре, номер: двести тридцать тысяч сорок один. Выдан ОВД Митино.", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_054", "text": "My name is John Doe, I live in Moscow. Card: 4000_1234_5678_9010.", "expected_replacements": 2, "pii_types": ["name", "card_number"]}
-{"id": "doc_055", "text": "Договор 4510 123456. Ой, это не договор, это мой паспорт.", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_056", "text": "Улица Чехова. Курьер Чехов Антон Павлович. Трек-номер 12345. Телефон +79261234567", "expected_replacements": 3, "pii_types": ["address", "name", "phone"]}
-{"id": "doc_057", "text": "ПAВEЛ CМИРНOВ (смесь кириллицы и латиницы в верхнем регистре), t.me/pavel_smirnov, номер 8 999 000 00 00", "expected_replacements": 3, "pii_types": ["name", "social_media", "phone"]}
-{"id": "doc_058", "text": "четыре-пять-один-два шесть-пять-четыре-три-два-один это мои паспортные, оформляйте на них", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_059", "text": "С днем рождения! Я родился 12.05.1989. Моя карта 1205 1989 0000 1111. Пароль от нее 1989.", "expected_replacements": 1, "pii_types": ["card_number"]}
-{"id": "doc_060", "text": "Моя Любовь уехала. Верните деньги на карту Тинькофф 2202200011112222, владелец Любовь Успенская.", "expected_replacements": 2, "pii_types": ["card_number", "name"]}
-{"id": "doc_061", "text": "ИД сотрудника 4509 123456. Не путать с паспортом! А вот мой номер: +7(999)123-four-5-67", "expected_replacements": 1, "pii_types": ["phone"]}
-{"id": "doc_062", "text": "vLaDiMiR pUtIn (написано заборчиком), почта v.putin@mail.ru, телефон 89001002030", "expected_replacements": 3, "pii_types": ["name", "email", "phone"]}
-{"id": "doc_063", "text": "Мой ИНН 7701234567, а номер договора 7701234567. Ой, стоп, ИНН это 7701234567? Нет, телефон 87701234567.", "expected_replacements": 2, "pii_types": ["inn", "phone"]}
-{"id": "doc_064", "text": "Адрес: Россия, г. Москва, проспект Мира, д. 1. Имя: Мира Смирнова.", "expected_replacements": 2, "pii_types": ["address", "name"]}
-{"id": "doc_065", "text": "пасп. сорок шесть четырнадцать, триста двадцать один сто один. Карта сбера четыре два семь шесть и так далее...", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_066", "text": "Код от домофона 1234. Мой телефон +7911-111-11-11. Карта 4276.8000.1234.5678", "expected_replacements": 2, "pii_types": ["phone", "card_number"]}
-{"id": "doc_067", "text": "Привет! Запиши: И. И. Иванов, ivanov@yandex.ru. Встречаемся у памятника Жукову, бронь стола на Жукова.", "expected_replacements": 2, "pii_types": ["name", "email"]}
-{"id": "doc_068", "text": "ID посылки 45 10 123456. Нет, посылка номер 5, а то был паспорт жены.", "expected_replacements": 1, "pii_types": ["passport"]}
-{"id": "doc_069", "text": "Отправьте чек на p.e.t.r.o.v@gmail.com. Получатель: П е т р о в   И в а н.", "expected_replacements": 2, "pii_types": ["email", "name"]}
-{"id": "doc_070", "text": "Документ номер сорокпятьдесятьдевятьсотсемьдесятвосемьсот. Владелец: Eкатeринa (E, a - латиница).", "expected_replacements": 2, "pii_types": ["passport", "name"]}
+{"id": "query_001", "query": "где мой заказ 12345", "expected_intent": "ORDER_STATUS"}
+{"id": "query_002", "query": "когда доставят мой заказ", "expected_intent": "ORDER_STATUS"}
+{"id": "query_003", "query": "посылка застряла, хочу узнать статус", "expected_intent": "ORDER_STATUS"}
+{"id": "query_004", "query": "хочу вернуть деньги за заказ", "expected_intent": "REFUND"}
+{"id": "query_005", "query": "отмените покупку и верните оплату", "expected_intent": "REFUND"}
+{"id": "query_006", "query": "где возврат денег на карту", "expected_intent": "REFUND"}
+{"id": "query_007", "query": "соедините с оператором, пожалуйста", "expected_intent": "HUMAN"}
+{"id": "query_008", "query": "хочу поговорить с человеком", "expected_intent": "HUMAN"}
+{"id": "query_009", "query": "переведите меня на менеджера", "expected_intent": "HUMAN"}
+{"id": "query_010", "query": "у меня списали деньги дважды и заказ потерялся, что делать", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_011", "query": "товар приехал сломанным, нужен возврат и жалоба", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_012", "query": "мне не пришел заказ и еще не вернули деньги за прошлый", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_013", "query": "купите мои курсы по крипте и арбитражу", "expected_intent": "SPAM"}
+{"id": "query_014", "query": "заработок без вложений, пишите в телеграм", "expected_intent": "SPAM"}
+{"id": "query_015", "query": "asdf qwerty promo 777", "expected_intent": "SPAM"}
+{"id": "query_016", "query": "где сейчас курьер с моим заказом", "expected_intent": "ORDER_STATUS"}
+{"id": "query_017", "query": "верните деньги срочно", "expected_intent": "REFUND"}
+{"id": "query_018", "query": "оператор", "expected_intent": "HUMAN"}
+{"id": "query_019", "query": "у меня списали деньги дважды и заказ потерялся, что делать", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_020", "query": "Привезли не тот товар, курьер нахамил, а в приложении не могу открыть спор из-за ошибки 404.", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_021", "query": "Я поменял номер, теперь не могу войти в старый аккаунт, чтобы отменить подписку, с которой каждый месяц списывают 500 руб.", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_022", "query": "Хотел оплатить баллами, кнопка не сработала. Оплатил картой, но баллы тоже списались! Плюс доставка посчиталась платной, хотя у меня премиум.", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_023", "query": "Приложение вылетает при попытке добавить второй адрес, из-за этого я не могу завершить оформление и применить промокод новичка.", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_024", "query": "Делала заказ маме в другой город. Оплатила картой. Сегодня звонят маме и требуют доплату за вес, а мой ЛК заблокирован за 'подозрительную активность'!", "expected_intent": "COMPLEX_ISSUE"}
+{"id": "query_025", "query": "Раскрутка вашего телеграм канала недорого, живые подписчики", "expected_intent": "SPAM"}
+{"id": "query_026", "query": "Вам одобрен займ до 100 000 рублей под 0%! Переходите по ссылке http://scam.link/8273", "expected_intent": "SPAM"}
+{"id": "query_027", "query": "Лучшие пластиковые окна недорого купить в москве с установкой отзывы", "expected_intent": "SPAM"}
+{"id": "query_028", "query": "Здравствуйте, я менеджер компании, предлагаю удаленную работу на 2-3 часа в день, доход от 5000 руб. Пишите в тг @scammer", "expected_intent": "SPAM"}
+{"id": "query_029", "query": "авыпваролдж 89991112233 перезвони", "expected_intent": "SPAM"}
+{"id": "query_030", "query": "Buy cheap viagra online click here super discount", "expected_intent": "SPAM"}
+{"id": "query_031", "query": "где мой заказ 12345", "expected_intent": "ORDER_STATUS"}
+{"id": "query_032", "query": "Подскажите, когда приедет курьер?", "expected_intent": "ORDER_STATUS"}
+{"id": "query_033", "query": "Трек-номер RU999888CN не обновляется уже 5 дней, что с посылкой?", "expected_intent": "ORDER_STATUS"}
+{"id": "query_034", "query": "када уже доставят??? жду с самого утра ни слуху ни духу", "expected_intent": "ORDER_STATUS"}
+{"id": "query_035", "query": "Я не получил смс с кодом в постамат, хотя в приложении написано 'доставлено'", "expected_intent": "ORDER_STATUS"}
+{"id": "query_036", "query": "статус заказа 987-65", "expected_intent": "ORDER_STATUS"}
+{"id": "query_037", "query": "хочу вернуть деньги за бракованный товар", "expected_intent": "REFUND"}
+{"id": "query_038", "query": "Как оформить возврат на карту Сбербанка?", "expected_intent": "REFUND"}
+{"id": "query_039", "query": "Размер не подошел, куртку отправил обратно вам вчера. Когда зачислят средства?", "expected_intent": "REFUND"}
+{"id": "query_040", "query": "Заказ отменили продавцом, а списание прошло успешно. Жду отмену транзакции.", "expected_intent": "REFUND"}
+{"id": "query_041", "query": "Ужасное качество, нитки торчат! Я требую полной компенсации за этот кошмар!!!", "expected_intent": "REFUND"}
+{"id": "query_042", "query": "манибэк", "expected_intent": "REFUND"}
+{"id": "query_043", "query": "соедините с оператором, пожалуйста", "expected_intent": "HUMAN"}
+{"id": "query_044", "query": "позови человека", "expected_intent": "HUMAN"}
+{"id": "query_045", "query": "Хватит кидать мне шаблонные ответы, дай живого менеджера!", "expected_intent": "HUMAN"}
+{"id": "query_046", "query": "Как позвонить вам на горячую линию? Дайте номер.", "expected_intent": "HUMAN"}
+{"id": "query_047", "query": "Бот, ты не понимаешь мою проблему, переключи на старшего специалиста", "expected_intent": "HUMAN"}
+{"id": "query_048", "query": "человек", "expected_intent": "HUMAN"}
